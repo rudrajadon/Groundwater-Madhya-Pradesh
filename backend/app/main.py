@@ -1,5 +1,6 @@
 import os
 import sys
+import asyncio
 import threading
 from contextlib import asynccontextmanager
 
@@ -28,11 +29,14 @@ class LazyForecastModel:
                     ml_dir = os.path.abspath(os.path.join(self._model_dir, ".."))
                     if ml_dir not in sys.path:
                         sys.path.insert(0, ml_dir)
+                    import gc
                     import torch
+                    torch.set_grad_enabled(False)
                     torch.set_num_threads(1)
                     from inference import ForecastModel
                     self._model = ForecastModel(self._model_dir)
-                    print(f"[model] Loaded model from {self._model_dir}")
+                    gc.collect()
+                    print(f"[model] Loaded from {self._model_dir}")
         return self._model
 
     def __getattr__(self, name):
@@ -41,10 +45,13 @@ class LazyForecastModel:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Load the ML model at startup so it's available for all requests.
-    Graph structure (node features + adjacency matrix) is now loaded
-    directly by the ForecastModel from pre-built artifacts."""
+    """Start up without loading the ML model; it loads lazily on first use.
+    The /health endpoint reports model_loaded=false until then."""
     print("[startup] Backend starting...")
+    
+    # MEMORY OPTIMIZATION: Set Python memory limits
+    import gc
+    gc.set_threshold(400, 5, 5)  # More aggressive garbage collection
     
     # Test database connection
     try:
@@ -57,44 +64,39 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         print(f"[startup] WARNING: Database connection failed: {e}")
         print("[startup] Continuing anyway - /health endpoint will still work")
-    
-    # The PGNN-LSTM model needs PyTorch, which alone takes most of the 512 MB on
-    # Render's free plan. Most requests are served from forecast_cache in the
-    # database, so the model is loaded lazily, on the first request that needs it.
+
+    # PyTorch plus the PGNN-LSTM model need more than Render's free 512 MB, and
+    # most requests are served from forecast_cache in the database. So the
+    # model loads lazily, on the first request that needs it.
     # Set LOAD_MODEL_AT_STARTUP=1 to load it eagerly on a bigger machine.
     model_dir = os.environ.get("MODEL_ARTIFACT_DIR", "../ml/artifacts")
     model_meta_path = os.path.join(model_dir, "model_metadata.json")
     if os.path.exists(model_meta_path):
         app.state.model = LazyForecastModel(model_dir)
         if os.environ.get("LOAD_MODEL_AT_STARTUP") == "1":
-            try:
-                app.state.model.load()
-            except Exception as e:
-                print(f"[startup] WARNING: Model loading failed: {e}")
-                app.state.model = None
-        else:
-            print(f"[startup] Model at {model_dir} will load on first use")
+            loop = asyncio.get_event_loop()
+            loop.run_in_executor(None, app.state.model.load)
     else:
         app.state.model = None
-        print(f"[startup] No model artifact at {model_meta_path} — forecast endpoint will return 503")
-    
-    print("[startup] Backend ready!")
+        print(f"[model] No artifact at {model_meta_path} — forecast endpoint will return 503")
+
+    print("[startup] Backend ready! Model loads on first use.")
     yield
     print("[shutdown] Backend shutting down...")
 
 
 app = FastAPI(
-    title="Indore Groundwater Forecast API", 
-    version="0.1.1",  # Bumped to force redeploy
+    title="MP Groundwater Forecast API",
+    version="0.1.2",
     lifespan=lifespan
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allow all origins - fuck browser cache
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
-    allow_credentials=False,  # Must be False with wildcard
+    allow_credentials=False,
 )
 
 app.include_router(wells.router)

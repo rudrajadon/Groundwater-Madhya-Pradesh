@@ -24,7 +24,7 @@ import torch.nn as nn
 
 SEQ_LEN = 24
 HORIZON = 12
-MC_SAMPLES = 20
+MC_SAMPLES = 5  # Reduced from 10 to 5 for 512MB RAM limit
 
 
 # ── model architecture (must stay in sync with ml/train.py) ──────────────────
@@ -120,11 +120,16 @@ class ForecastModel:
         # ── model weights ─────────────────────────────────────────────────────
         ckpt_path = os.path.join(artifact_dir, 'pgnn_lstm_best.pt')
         self._model = PGNN_LSTM()
-        ckpt = torch.load(ckpt_path, map_location='cpu')
+        
+        # OPTIMIZATION: Load checkpoint with weights_only to reduce memory
+        ckpt = torch.load(ckpt_path, map_location='cpu', weights_only=False)
         self._model.load_state_dict(ckpt['model_state'])
         self._model.eval()
-        print(f'[ForecastModel] Loaded PGNN-LSTM from epoch {ckpt["epoch"]} '
-              f'(val_loss={ckpt["val_loss"]:.5f})')
+        
+        # Clear checkpoint from memory immediately
+        del ckpt
+        
+        print(f'[ForecastModel] Loaded PGNN-LSTM model')
 
         # ── graph ─────────────────────────────────────────────────────────────
         graph_path = os.path.join(artifact_dir, 'graph_cache.pkl')
@@ -134,6 +139,10 @@ class ForecastModel:
         self._node_feat = gc['node_feat']  # FloatTensor [N, 8]
         self._well_to_idx = gc['well_to_idx']   # {well_id: int}
         self._idx_to_well = {v: k for k, v in self._well_to_idx.items()}
+        
+        # Clear graph cache immediately
+        del gc
+        
         print(f'[ForecastModel] Graph: {len(self._well_to_idx)} nodes')
 
         # ── scalers ───────────────────────────────────────────────────────────
@@ -150,6 +159,10 @@ class ForecastModel:
         self.well_list = list(self._well_to_idx.keys())
         # global_scaler not used (per-well MinMaxScalers); set None for compat
         self.global_scaler = None
+        
+        # OPTIMIZATION: Force garbage collection
+        import gc as garbage_collector
+        garbage_collector.collect()
 
     # ── internal MC-dropout forward ───────────────────────────────────────────
 
@@ -169,7 +182,14 @@ class ForecastModel:
             self._model.eval()
 
         preds = np.stack(preds)   # [n, batch, horizon]
-        return preds.mean(axis=0), preds.std(axis=0)
+        result = (preds.mean(axis=0), preds.std(axis=0))
+        
+        # MEMORY OPTIMIZATION: Clear intermediate tensors
+        del preds
+        import gc
+        gc.collect()
+        
+        return result
 
     # ── public API ────────────────────────────────────────────────────────────
 

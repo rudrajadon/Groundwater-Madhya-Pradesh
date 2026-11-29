@@ -26,6 +26,15 @@ function geologyColor(type?: string | null): string {
   }
 }
 
+function aquiferColor(classification?: string | null): string {
+  switch (classification) {
+    case "Weathered": return "#f59e0b";   // amber - most common, good storage
+    case "Fractured": return "#ef4444";   // red - water in cracks
+    case "Massive": return "#6366f1";     // indigo - solid rock
+    default: return "#9ca3af";            // gray - unknown
+  }
+}
+
 function MapClickHandler({ onMapClick }: { onMapClick: (lat: number, lon: number) => void }) {
   useMapEvents({
     click: (e) => {
@@ -139,18 +148,53 @@ function ZoomResponsiveMarkers({
   const radius = getRadius(zoom);
   const borderWeight = getBorderWeight(zoom);
 
+  // Sort wells so Critical wells render on top (last in array = on top)
+  const sortedWells = [...wells].sort((a, b) => {
+    if (viewMode === "trend") {
+      // In trend mode: render Critical last (on top), then Watch, then others
+      const order: { [key: string]: number } = { "Stable": 0, "Unknown": 0, "Watch": 1, "Critical": 2 };
+      const aOrder = order[a.trend_label || "Unknown"] || 0;
+      const bOrder = order[b.trend_label || "Unknown"] || 0;
+      return aOrder - bOrder;
+    }
+    return 0; // No sorting in geology/aquifer mode
+  });
+
   return (
     <>
-      {wells.map((w) => {
+      {sortedWells.map((w) => {
         const isSelected = w.well_id === selectedWellId;
-        const borderColor = viewMode === "trend" ? trendBorderColor(w.trend_label) : "#d1d5db";
-        const fillCol = viewMode === "trend" ? "#d1d5db" : geologyColor(w.geology_type);
+        
+        // Three view modes with appropriate styling
+        let borderColor, fillCol, radiusMultiplier = 1;
+        if (viewMode === "trend") {
+          // Trend mode: Light gray fill with colored borders
+          fillCol = "#d1d5db";  // light gray center for all
+          
+          if (w.trend_label === "Critical") {
+            borderColor = "#ef4444";  // red border
+            radiusMultiplier = 1.2;    // 20% larger
+          } else if (w.trend_label === "Watch") {
+            borderColor = "#fbbf24";  // amber border
+            radiusMultiplier = 1.1;    // 10% larger
+          } else if (w.trend_label === "Stable") {
+            borderColor = "#22c55e";  // green border
+          } else {
+            borderColor = "#9ca3af";  // gray border for unknown
+          }
+        } else if (viewMode === "geology") {
+          // Geology mode: Gray border with geology-colored fill
+          borderColor = "#d1d5db";
+          fillCol = geologyColor(w.geology_type);
+        }
+        
+        const adjustedRadius = Math.round(radius * radiusMultiplier);
         
         return (
           <CircleMarker
             key={w.well_id}
             center={[w.lat, w.lon]}
-            radius={radius}
+            radius={adjustedRadius}
             pathOptions={{ 
               color: isSelected ? "#000" : borderColor,
               fillColor: fillCol,
@@ -280,11 +324,8 @@ export default function GroundwaterMap({
   const [legendMinimized, setLegendMinimized] = useState(false);
 
   useEffect(() => {
-    console.log('[Map] Fetching wells data...');
     getWells()
       .then((data) => {
-        console.log('[Map] Received wells:', data.length);
-        console.log('[Map] Sample well:', data[0]);
         setWells(data);
       })
       .catch((e) => setError(e.message));
@@ -292,12 +333,10 @@ export default function GroundwaterMap({
 
   // Load district boundaries
   useEffect(() => {
-    console.log('[Map] Fetching district boundaries...');
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
     fetch(`${basePath}/geo/mp_districts_simplified.geojson`)
       .then(res => res.json())
       .then(data => {
-        console.log('[Map] Loaded district boundaries:', data.features?.length, 'districts');
         setDistrictBoundaries(data);
       })
       .catch(e => console.error('[Map] Failed to load district boundaries:', e));
@@ -325,8 +364,8 @@ export default function GroundwaterMap({
   }, {} as Record<string, number>);
 
   const total = wells.length;
-  const getPercent = (type: string) => 
-    total > 0 ? ((geologyStats[type] || 0) / total * 100).toFixed(1) : "0.0";
+  const getPercent = (type: string, stats: Record<string, number>) => 
+    total > 0 ? ((stats[type] || 0) / total * 100).toFixed(1) : "0.0";
 
   return (
     <div style={{ height: "100%", width: "100%", outline: "none", position: "relative" }}>
@@ -424,64 +463,76 @@ export default function GroundwaterMap({
         ) : (
           // Expanded state
           <div className="legend-content">
-            {/* Compact Header with minimize button */}
+            {/* View Mode Selector - 3 Options */}
             <div style={{ 
               display: "flex", 
               justifyContent: "space-between", 
               alignItems: "center", 
-              marginBottom: "8px",
-              gap: "6px"
+              marginBottom: "10px",
+              gap: "4px"
             }}>
               <div style={{ 
-                fontSize: "13px", 
-                fontWeight: 700, 
-                color: "#111827",
+                display: "flex",
+                gap: "3px",
+                background: "#f3f4f6",
+                borderRadius: "6px",
+                padding: "3px",
                 flex: 1
               }}>
-                {viewMode === "trend" ? "Trend" : "Geology"}
+                <button
+                  onClick={() => setViewMode("trend")}
+                  style={{
+                    padding: "4px 8px",
+                    background: viewMode === "trend" ? "#fff" : "transparent",
+                    color: viewMode === "trend" ? "#0f172a" : "#64748b",
+                    border: "none",
+                    borderRadius: "4px",
+                    fontSize: "10px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    flex: 1,
+                    boxShadow: viewMode === "trend" ? "0 1px 2px rgba(0,0,0,0.1)" : "none",
+                    transition: "all 0.2s",
+                  }}
+                >
+                  Trend
+                </button>
+                <button
+                  onClick={() => setViewMode("geology")}
+                  style={{
+                    padding: "4px 8px",
+                    background: viewMode === "geology" ? "#fff" : "transparent",
+                    color: viewMode === "geology" ? "#0f172a" : "#64748b",
+                    border: "none",
+                    borderRadius: "4px",
+                    fontSize: "10px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    flex: 1,
+                    boxShadow: viewMode === "geology" ? "0 1px 2px rgba(0,0,0,0.1)" : "none",
+                    transition: "all 0.2s",
+                  }}
+                >
+                  Rock
+                </button>
               </div>
               
-              {/* Toggle and Minimize buttons */}
-              <div style={{ display: "flex", gap: "3px", alignItems: "center" }}>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setViewMode(viewMode === "trend" ? "geology" : "trend");
-                  }}
-                  style={{
-                    padding: "2px 6px",
-                    background: "#f3f4f6",
-                    border: "1px solid #d1d5db",
-                    borderRadius: "4px",
-                    fontSize: "9px",
-                    fontWeight: 600,
-                    color: "#374151",
-                    cursor: "pointer",
-                    whiteSpace: "nowrap",
-                    lineHeight: 1.2,
-                  }}
-                  title={`Switch to ${viewMode === "trend" ? "geology" : "trend"} view`}
-                >
-                  {viewMode === "trend" ? "Geology" : "Trend"}
-                </button>
-                
-                <button
-                  onClick={() => setLegendMinimized(true)}
-                  style={{
-                    background: "transparent",
-                    border: "none",
-                    cursor: "pointer",
-                    padding: "0 3px",
-                    fontSize: "18px",
-                    color: "#6b7280",
-                    lineHeight: 1,
-                  }}
-                  aria-label="Minimize legend"
-                  title="Minimize legend"
-                >
-                  ×
-                </button>
-              </div>
+              <button
+                onClick={() => setLegendMinimized(true)}
+                style={{
+                  background: "transparent",
+                  border: "none",
+                  cursor: "pointer",
+                  padding: "0 3px",
+                  fontSize: "18px",
+                  color: "#6b7280",
+                  lineHeight: 1,
+                }}
+                aria-label="Minimize legend"
+                title="Minimize legend"
+              >
+                ×
+              </button>
             </div>
 
             {/* District Toggle - Compact */}
@@ -520,7 +571,7 @@ export default function GroundwaterMap({
             {/* Legend Items - Compact Grid Layout */}
             <div style={{ 
               display: "grid", 
-              gridTemplateColumns: viewMode === "geology" ? "1fr" : "1fr",
+              gridTemplateColumns: "1fr",
               gap: "5px" 
             }}>
               {viewMode === "trend" ? (
@@ -535,7 +586,7 @@ export default function GroundwaterMap({
                       border: "3px solid #ef4444",
                       flexShrink: 0
                     }}></div>
-                    <span style={{ fontSize: "11px", color: "#374151" }}>Critical</span>
+                    <span style={{ fontSize: "11px", color: "#374151" }}>Critical (&gt;3m decline)</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     <div style={{ 
@@ -546,7 +597,7 @@ export default function GroundwaterMap({
                       border: "3px solid #fbbf24",
                       flexShrink: 0
                     }}></div>
-                    <span style={{ fontSize: "11px", color: "#374151" }}>Watch</span>
+                    <span style={{ fontSize: "11px", color: "#374151" }}>Watch (1-3m decline)</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     <div style={{ 
@@ -557,7 +608,7 @@ export default function GroundwaterMap({
                       border: "3px solid #22c55e",
                       flexShrink: 0
                     }}></div>
-                    <span style={{ fontSize: "11px", color: "#374151" }}>Stable</span>
+                    <span style={{ fontSize: "11px", color: "#374151" }}>Stable (&lt;1m decline)</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     <div style={{ 
@@ -583,7 +634,7 @@ export default function GroundwaterMap({
                       flexShrink: 0
                     }}></div>
                     <span style={{ fontSize: "11px", color: "#374151" }}>
-                      Basalt <span className="geology-percent" style={{ color: "#6b7280" }}>({getPercent("Basalt")}%)</span>
+                      Basalt <span style={{ color: "#6b7280" }}>({getPercent("Basalt", geologyStats)}%)</span>
                     </span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -595,7 +646,7 @@ export default function GroundwaterMap({
                       flexShrink: 0
                     }}></div>
                     <span style={{ fontSize: "11px", color: "#374151" }}>
-                      Granite <span className="geology-percent" style={{ color: "#6b7280" }}>({getPercent("Granite")}%)</span>
+                      Granite <span style={{ color: "#6b7280" }}>({getPercent("Granite", geologyStats)}%)</span>
                     </span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -607,7 +658,7 @@ export default function GroundwaterMap({
                       flexShrink: 0
                     }}></div>
                     <span style={{ fontSize: "11px", color: "#374151" }}>
-                      Vindhyan <span className="geology-percent" style={{ color: "#6b7280" }}>({getPercent("Vindhyan")}%)</span>
+                      Vindhyan <span style={{ color: "#6b7280" }}>({getPercent("Vindhyan", geologyStats)}%)</span>
                     </span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -619,7 +670,7 @@ export default function GroundwaterMap({
                       flexShrink: 0
                     }}></div>
                     <span style={{ fontSize: "11px", color: "#374151" }}>
-                      Unknown <span className="geology-percent" style={{ color: "#6b7280" }}>({getPercent("Unknown")}%)</span>
+                      Unknown <span style={{ color: "#6b7280" }}>({getPercent("Unknown", geologyStats)}%)</span>
                     </span>
                   </div>
                 </>

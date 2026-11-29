@@ -4,7 +4,9 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        <meta name="description" content="MP Groundwater Monitor - Real-time groundwater level forecasting and analysis for Madhya Pradesh" />
+        <title>MPGW Monitor</title>
+        <link rel="icon" href="/mpgroundwater/favicon.svg" type="image/svg+xml" />
+        <meta name="description" content="MPGW Monitor - Real-time groundwater level forecasting and analysis for Madhya Pradesh" />
         <meta name="theme-color" content="#3b82f6" />
       </Head>
       <body>

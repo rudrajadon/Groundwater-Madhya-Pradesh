@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { ForecastResponse } from "../lib/api";
+import { ForecastResponse, RainfallForecastResponse } from "../lib/api";
 import ForecastChart from "./ForecastChart";
 import RainfallChart from "./RainfallChart";
+import RainfallForecastChart from "./RainfallForecastChart";
 import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from "recharts";
 
 interface MobileWellDrawerProps {
@@ -10,6 +11,7 @@ interface MobileWellDrawerProps {
   pointForecast: ForecastResponse | null;
   history: any[];
   rainfall: any[];
+  rainfallForecast: RainfallForecastResponse | null;
   loading: boolean;
   error: string | null;
   darkMode: boolean;
@@ -22,6 +24,7 @@ export default function MobileWellDrawer({
   pointForecast,
   history,
   rainfall,
+  rainfallForecast,
   loading,
   error,
   darkMode,
@@ -438,6 +441,23 @@ export default function MobileWellDrawer({
                     Rainfall History
                   </h4>
                   <RainfallChart rainfall={rainfall} darkMode={darkMode} compact={true} />
+                </div>
+              )}
+
+              {/* CMIP6 Predicted Rainfall Forecast */}
+              {rainfallForecast && rainfallForecast.forecast.length > 0 && (
+                <div style={{
+                  background: darkMode ? "#334155" : "#fff",
+                  padding: "20px",
+                  borderRadius: "16px",
+                  border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+                }}>
+                  <RainfallForecastChart
+                    forecast={rainfallForecast.forecast}
+                    scenario={rainfallForecast.scenario}
+                    darkMode={darkMode}
+                    note={rainfallForecast.note}
+                  />
                 </div>
               )}
             </>

@@ -1,8 +1,9 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { getForecastByWellId, getWellHistory, getWells, ForecastResponse, WellSummary } from "../../lib/api";
+import { getForecastByWellId, getWellHistory, getWells, getWellRainfallForecast, ForecastResponse, RainfallForecastResponse, WellSummary } from "../../lib/api";
 import ForecastChart from "../../components/ForecastChart";
 import RainfallChart from "../../components/RainfallChart";
+import RainfallForecastChart from "../../components/RainfallForecastChart";
 import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from "recharts";
 
 export default function WellDetail() {
@@ -11,6 +12,7 @@ export default function WellDetail() {
   const [history, setHistory] = useState<any[]>([]);
   const [forecast, setForecast] = useState<ForecastResponse | null>(null);
   const [rainfall, setRainfall] = useState<any[]>([]);
+  const [rainfallForecast, setRainfallForecast] = useState<RainfallForecastResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
@@ -46,6 +48,11 @@ export default function WellDetail() {
         }
       })
       .catch(e => console.warn("Could not load rainfall:", e.message));
+
+    // Fetch CMIP6 rainfall forecast
+    getWellRainfallForecast(id)
+      .then((rf) => setRainfallForecast(rf))
+      .catch((e) => console.warn("Could not load rainfall forecast:", e.message));
   }, [id]);
 
   const historyChartData = history.map((r: any) => ({
@@ -129,6 +136,18 @@ export default function WellDetail() {
         </div>
       )}
 
+      {/* CMIP6 Predicted Rainfall Forecast */}
+      {rainfallForecast && rainfallForecast.forecast.length > 0 && (
+        <div className="glass-panel" style={{ padding: 32 }}>
+          <RainfallForecastChart
+            forecast={rainfallForecast.forecast}
+            scenario={rainfallForecast.scenario}
+            darkMode={darkMode}
+            note={rainfallForecast.note}
+          />
+        </div>
+      )}
+
       <div className="glass-panel" style={{ padding: 32 }}>
         <h3 style={{ borderBottom: "1px solid var(--border-color)", paddingBottom: 16, marginTop: 0 }}>12-Month Forecast</h3>
         {loading && <p style={{ color: "var(--accent-primary)" }}>Running inference model…</p>}
@@ -166,3 +185,4 @@ export default function WellDetail() {
     </div>
   );
 }
+

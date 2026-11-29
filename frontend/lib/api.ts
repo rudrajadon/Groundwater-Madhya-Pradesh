@@ -74,3 +74,22 @@ export async function getDistrictStress(): Promise<DistrictStress[]> {
   if (!res.ok) throw new Error(`Failed to fetch district stress: ${res.status}`);
   return res.json();
 }
+
+export interface RainfallForecastPoint {
+  month: string;        // e.g. "2026-11"
+  rainfall_mm: number;
+}
+
+export interface RainfallForecastResponse {
+  well_id: string;
+  scenario: string;     // e.g. "SSP5-8.5 (NorESM2-LM)"
+  months: string[];
+  forecast: RainfallForecastPoint[];
+  note?: string | null;
+}
+
+export async function getWellRainfallForecast(wellId: string): Promise<RainfallForecastResponse> {
+  const res = await fetch(`${API_BASE}/api/v1/wells/${encodeURIComponent(wellId)}/rainfall-forecast`);
+  if (!res.ok) throw new Error(`Failed to fetch rainfall forecast: ${res.status}`);
+  return res.json();
+}

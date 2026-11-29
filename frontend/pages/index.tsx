@@ -1,8 +1,9 @@
 import dynamic from "next/dynamic";
 import { useState, useEffect } from "react";
-import { getForecast, getForecastByWellId, getWellHistory, ForecastResponse, getWells, WellSummary } from "../lib/api";
+import { getForecast, getForecastByWellId, getWellHistory, getWellRainfallForecast, ForecastResponse, RainfallForecastResponse, getWells, WellSummary } from "../lib/api";
 import ForecastChart from "../components/ForecastChart";
 import RainfallChart from "../components/RainfallChart";
+import RainfallForecastChart from "../components/RainfallForecastChart";
 import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from "recharts";
 import LocationPredictor from "../components/LocationPredictor";
 import ExportModal from "../components/ExportModal";
@@ -18,6 +19,7 @@ export default function Home() {
   const [pointForecast, setPointForecast] = useState<ForecastResponse | null>(null);
   const [history, setHistory] = useState<any[]>([]);
   const [rainfall, setRainfall] = useState<any[]>([]);
+  const [rainfallForecast, setRainfallForecast] = useState<RainfallForecastResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showLocationPredictor, setShowLocationPredictor] = useState(false);
@@ -117,11 +119,17 @@ export default function Home() {
           }
         })
         .catch(e => console.warn("Could not load rainfall:", e.message));
+
+      // Fetch CMIP6 predicted rainfall forecast
+      getWellRainfallForecast(wellId)
+        .then((rf) => setRainfallForecast(rf))
+        .catch((e) => console.warn("Could not load rainfall forecast:", e.message));
     } catch (e: any) {
       setError(e.message);
       setPointForecast(null);
       setHistory([]);
       setRainfall([]);
+      setRainfallForecast(null);
       setCurrentWellId(null);
       setCurrentDistrict(null);
     } finally {
@@ -207,8 +215,8 @@ export default function Home() {
               
               <div>
                 <h1 className="header-title" style={{ margin: 0, fontSize: 20, fontWeight: 700, color: darkMode ? "#f8fafc" : "#0f172a" }}>
-                  <span className="title-full">MP Groundwater Monitor</span>
-                  <span className="title-short" style={{ display: 'none' }}>MP Groundwater</span>
+                  <span className="title-full">MPGW Monitor</span>
+                  <span className="title-short" style={{ display: 'none' }}>MPGW</span>
                 </h1>
                 <p className="header-subtitle" style={{ margin: "2px 0 0 0", fontSize: 13, color: darkMode ? "#94a3b8" : "#64748b" }}>
                   Real-time forecasting & analysis
@@ -869,6 +877,23 @@ export default function Home() {
                 <RainfallChart data={rainfall} darkMode={darkMode} />
               </div>
             )}
+
+            {/* CMIP6 Predicted Rainfall Forecast */}
+            {rainfallForecast && rainfallForecast.forecast.length > 0 && (
+              <div style={{
+                background: darkMode ? "#334155" : "#fff",
+                padding: "24px",
+                borderRadius: "16px",
+                border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+              }}>
+                <RainfallForecastChart
+                  forecast={rainfallForecast.forecast}
+                  scenario={rainfallForecast.scenario}
+                  darkMode={darkMode}
+                  note={rainfallForecast.note}
+                />
+              </div>
+            )}
           </div>
         )}
 
@@ -906,11 +931,13 @@ export default function Home() {
           setPointForecast(null);
           setHistory([]);
           setRainfall([]);
+          setRainfallForecast(null);
           setCurrentWellId(null);
         }}
         pointForecast={pointForecast}
         history={history}
         rainfall={rainfall}
+        rainfallForecast={rainfallForecast}
         loading={loading}
         error={error}
         darkMode={darkMode}

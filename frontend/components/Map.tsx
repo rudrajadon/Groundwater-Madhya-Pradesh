@@ -218,41 +218,41 @@ function ZoomResponsiveMarkers({
             }}
           >
             <Popup>
-              <div style={{ minWidth: "160px", fontFamily: "system-ui, sans-serif" }}>
+              <div style={{ minWidth: "160px", fontFamily: "var(--font-sans)" }}>
                 {/* Well ID */}
-                <div style={{ fontWeight: 700, fontSize: "14px", color: "#111827", marginBottom: "4px" }}>
+                <div style={{ fontFamily: "var(--font-mono)", fontWeight: 600, fontSize: "14px", color: "#121b0e", marginBottom: "4px" }}>
                   {w.well_id}
                 </div>
 
                 {/* Block */}
                 {w.block && (
-                  <div style={{ fontSize: "12px", color: "#6b7280", marginBottom: "8px" }}>
+                  <div style={{ fontSize: "12px", color: "#5f6f53", marginBottom: "8px" }}>
                     📍 {w.block}
                   </div>
                 )}
 
-                <hr style={{ border: "none", borderTop: "1px solid #e5e7eb", margin: "6px 0" }} />
+                <hr style={{ border: "none", borderTop: "1px solid #dde6cf", margin: "6px 0" }} />
 
                 {/* Geology */}
                 {w.geology_type && w.geology_type !== "Unknown" && (
                   <div style={{ fontSize: "12px", marginBottom: "4px" }}>
-                    <span style={{ color: "#6b7280" }}>🪨 Rock: </span>
-                    <span style={{ fontWeight: 600, color: "#1d4ed8" }}>{w.geology_type}</span>
+                    <span style={{ color: "#5f6f53" }}>🪨 Rock: </span>
+                    <span style={{ fontWeight: 600, color: "#1f4209" }}>{w.geology_type}</span>
                   </div>
                 )}
 
                 {/* Aquifer */}
                 {w.aquifer_classification && w.aquifer_classification !== "Unknown" && (
                   <div style={{ fontSize: "12px", marginBottom: "4px" }}>
-                    <span style={{ color: "#6b7280" }}>💧 Aquifer: </span>
-                    <span style={{ fontWeight: 600, color: "#0369a1" }}>{w.aquifer_classification}</span>
+                    <span style={{ color: "#5f6f53" }}>💧 Aquifer: </span>
+                    <span style={{ fontWeight: 600, color: "#3b7d10" }}>{w.aquifer_classification}</span>
                   </div>
                 )}
 
                 {/* Trend */}
                 {w.trend_label && w.trend_label !== "Unknown" && (
                   <div style={{ fontSize: "12px", marginTop: "6px" }}>
-                    <span style={{ color: "#6b7280" }}>📊 Trend: </span>
+                    <span style={{ color: "#5f6f53" }}>📊 Trend: </span>
                     <span style={{
                       fontWeight: 700,
                       color: w.trend_label === "Critical" ? "#dc2626"
@@ -277,14 +277,14 @@ function ZoomResponsiveMarkers({
                     style={{
                       display: "block",
                       padding: "8px 12px",
-                      background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
-                      color: "white",
+                      background: "#121b0e",
+                      color: "#b6f24c",
                       textDecoration: "none",
-                      borderRadius: "6px",
+                      borderRadius: "8px",
                       fontSize: "12px",
                       fontWeight: 600,
                       textAlign: "center",
-                      boxShadow: "0 2px 4px rgba(59, 130, 246, 0.3)",
+                      boxShadow: "0 2px 4px rgba(59, 125, 16, 0.3)",
                     }}
                   >
                     📊 Detailed Analysis
@@ -292,7 +292,7 @@ function ZoomResponsiveMarkers({
                 </div>
 
                 {/* Click hint - Desktop Only */}
-                <div className="desktop-click-hint" style={{ fontSize: "11px", color: "#9ca3af", marginTop: "8px", fontStyle: "italic" }}>
+                <div className="desktop-click-hint" style={{ fontSize: "11px", color: "#93a285", marginTop: "8px", fontStyle: "italic" }}>
                   Click marker for 12-month forecast
                 </div>
               </div>
@@ -396,7 +396,7 @@ export default function GroundwaterMap({
           <GeoJSON
             data={districtBoundaries}
             style={() => ({
-              color: '#4b5563',        // gray-600
+              color: '#46563b',        // gray-600
               weight: 2,
               fillOpacity: 0,
               opacity: 0.6
@@ -453,7 +453,7 @@ export default function GroundwaterMap({
               alignItems: "center",
               justifyContent: "center",
               fontSize: "24px",
-              color: "#374151",
+              color: "#2e3c25",
             }}
             aria-label="Expand legend"
             title="Expand legend"
@@ -474,7 +474,7 @@ export default function GroundwaterMap({
               <div style={{ 
                 display: "flex",
                 gap: "3px",
-                background: "#f3f4f6",
+                background: "#eef4e2",
                 borderRadius: "6px",
                 padding: "3px",
                 flex: 1
@@ -484,7 +484,7 @@ export default function GroundwaterMap({
                   style={{
                     padding: "4px 8px",
                     background: viewMode === "trend" ? "#fff" : "transparent",
-                    color: viewMode === "trend" ? "#0f172a" : "#64748b",
+                    color: viewMode === "trend" ? "#121b0e" : "#5f6f53",
                     border: "none",
                     borderRadius: "4px",
                     fontSize: "10px",
@@ -502,7 +502,7 @@ export default function GroundwaterMap({
                   style={{
                     padding: "4px 8px",
                     background: viewMode === "geology" ? "#fff" : "transparent",
-                    color: viewMode === "geology" ? "#0f172a" : "#64748b",
+                    color: viewMode === "geology" ? "#121b0e" : "#5f6f53",
                     border: "none",
                     borderRadius: "4px",
                     fontSize: "10px",
@@ -525,7 +525,7 @@ export default function GroundwaterMap({
                   cursor: "pointer",
                   padding: "0 3px",
                   fontSize: "18px",
-                  color: "#6b7280",
+                  color: "#5f6f53",
                   lineHeight: 1,
                 }}
                 aria-label="Minimize legend"
@@ -541,7 +541,7 @@ export default function GroundwaterMap({
               alignItems: "center",
               marginBottom: "8px",
               paddingBottom: "6px",
-              borderBottom: "1px solid #e5e7eb",
+              borderBottom: "1px solid #dde6cf",
             }}>
               <input
                 type="checkbox"
@@ -559,7 +559,7 @@ export default function GroundwaterMap({
                 htmlFor="show-districts" 
                 style={{ 
                   fontSize: "11px", 
-                  color: "#374151", 
+                  color: "#2e3c25", 
                   cursor: "pointer",
                   userSelect: "none"
                 }}
@@ -586,7 +586,7 @@ export default function GroundwaterMap({
                       border: "3px solid #ef4444",
                       flexShrink: 0
                     }}></div>
-                    <span style={{ fontSize: "11px", color: "#374151" }}>Critical (&gt;3m decline)</span>
+                    <span style={{ fontSize: "11px", color: "#2e3c25" }}>Critical (&gt;3m decline)</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     <div style={{ 
@@ -597,7 +597,7 @@ export default function GroundwaterMap({
                       border: "3px solid #fbbf24",
                       flexShrink: 0
                     }}></div>
-                    <span style={{ fontSize: "11px", color: "#374151" }}>Watch (1-3m decline)</span>
+                    <span style={{ fontSize: "11px", color: "#2e3c25" }}>Watch (1-3m decline)</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     <div style={{ 
@@ -608,7 +608,7 @@ export default function GroundwaterMap({
                       border: "3px solid #22c55e",
                       flexShrink: 0
                     }}></div>
-                    <span style={{ fontSize: "11px", color: "#374151" }}>Stable (&lt;1m decline)</span>
+                    <span style={{ fontSize: "11px", color: "#2e3c25" }}>Stable (&lt;1m decline)</span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                     <div style={{ 
@@ -619,7 +619,7 @@ export default function GroundwaterMap({
                       border: "3px solid #9ca3af",
                       flexShrink: 0
                     }}></div>
-                    <span style={{ fontSize: "11px", color: "#374151" }}>Unknown</span>
+                    <span style={{ fontSize: "11px", color: "#2e3c25" }}>Unknown</span>
                   </div>
                 </>
               ) : (
@@ -633,8 +633,8 @@ export default function GroundwaterMap({
                       background: "#3b82f6",
                       flexShrink: 0
                     }}></div>
-                    <span style={{ fontSize: "11px", color: "#374151" }}>
-                      Basalt <span style={{ color: "#6b7280" }}>({getPercent("Basalt", geologyStats)}%)</span>
+                    <span style={{ fontSize: "11px", color: "#2e3c25" }}>
+                      Basalt <span style={{ color: "#5f6f53" }}>({getPercent("Basalt", geologyStats)}%)</span>
                     </span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -645,8 +645,8 @@ export default function GroundwaterMap({
                       background: "#a855f7",
                       flexShrink: 0
                     }}></div>
-                    <span style={{ fontSize: "11px", color: "#374151" }}>
-                      Granite <span style={{ color: "#6b7280" }}>({getPercent("Granite", geologyStats)}%)</span>
+                    <span style={{ fontSize: "11px", color: "#2e3c25" }}>
+                      Granite <span style={{ color: "#5f6f53" }}>({getPercent("Granite", geologyStats)}%)</span>
                     </span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -657,8 +657,8 @@ export default function GroundwaterMap({
                       background: "#22c55e",
                       flexShrink: 0
                     }}></div>
-                    <span style={{ fontSize: "11px", color: "#374151" }}>
-                      Vindhyan <span style={{ color: "#6b7280" }}>({getPercent("Vindhyan", geologyStats)}%)</span>
+                    <span style={{ fontSize: "11px", color: "#2e3c25" }}>
+                      Vindhyan <span style={{ color: "#5f6f53" }}>({getPercent("Vindhyan", geologyStats)}%)</span>
                     </span>
                   </div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -669,8 +669,8 @@ export default function GroundwaterMap({
                       background: "#9ca3af",
                       flexShrink: 0
                     }}></div>
-                    <span style={{ fontSize: "11px", color: "#374151" }}>
-                      Unknown <span style={{ color: "#6b7280" }}>({getPercent("Unknown", geologyStats)}%)</span>
+                    <span style={{ fontSize: "11px", color: "#2e3c25" }}>
+                      Unknown <span style={{ color: "#5f6f53" }}>({getPercent("Unknown", geologyStats)}%)</span>
                     </span>
                   </div>
                 </>

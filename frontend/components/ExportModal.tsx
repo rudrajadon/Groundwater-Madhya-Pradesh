@@ -174,10 +174,10 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
           <div>
-            <h2 style={{ margin: 0, fontSize: "20px", fontWeight: 600, color: "#111827" }}>
+            <h2 style={{ margin: 0, fontSize: "20px", fontWeight: 600, color: "#121b0e" }}>
               Generate Report
             </h2>
-            <p style={{ margin: "4px 0 0 0", fontSize: "13px", color: "#6b7280" }}>
+            <p style={{ margin: "4px 0 0 0", fontSize: "13px", color: "#5f6f53" }}>
               Export groundwater data for analysis
             </p>
           </div>
@@ -188,7 +188,7 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
               border: "none",
               fontSize: "24px",
               cursor: "pointer",
-              color: "#6b7280",
+              color: "#5f6f53",
               padding: "4px 8px",
             }}
           >
@@ -201,7 +201,7 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
 
           {/* Report Type - FIRST */}
           <div>
-            <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#111827", marginBottom: "12px" }}>
+            <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#121b0e", marginBottom: "12px" }}>
               Report Type
             </label>
             <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "10px" }}>
@@ -211,11 +211,11 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
                   if (format === "pdf") handleReportTypeChange("well");
                 }}
                 style={{
-                  border: reportType === "well" ? "2px solid #10b981" : "2px solid #e5e7eb",
+                  border: reportType === "well" ? "2px solid #3b7d10" : "2px solid #dde6cf",
                   borderRadius: "10px",
                   padding: "14px 16px",
                   cursor: format === "pdf" ? "pointer" : "not-allowed",
-                  background: reportType === "well" ? "#ecfdf5" : "#ffffff",
+                  background: reportType === "well" ? "#f0f8e0" : "#ffffff",
                   transition: "all 0.2s",
                   display: "flex",
                   alignItems: "center",
@@ -223,24 +223,24 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
                   opacity: format === "csv" ? 0.5 : 1,
                 }}
                 onMouseEnter={(e) => {
-                  if (reportType !== "well" && format === "pdf") e.currentTarget.style.borderColor = "#d1d5db";
+                  if (reportType !== "well" && format === "pdf") e.currentTarget.style.borderColor = "#c8d4b8";
                 }}
                 onMouseLeave={(e) => {
-                  if (reportType !== "well" && format === "pdf") e.currentTarget.style.borderColor = "#e5e7eb";
+                  if (reportType !== "well" && format === "pdf") e.currentTarget.style.borderColor = "#dde6cf";
                 }}
               >
                 <div style={{
                   width: "20px",
                   height: "20px",
                   borderRadius: "50%",
-                  border: reportType === "well" ? "6px solid #10b981" : "2px solid #d1d5db",
+                  border: reportType === "well" ? "6px solid #3b7d10" : "2px solid #c8d4b8",
                   flexShrink: 0,
                 }} />
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: "14px", fontWeight: 600, color: "#1f2937" }}>
+                  <div style={{ fontSize: "14px", fontWeight: 600, color: "#1b2715" }}>
                     Well Forecast Report
                   </div>
-                  <div style={{ fontSize: "12px", color: "#6b7280", marginTop: "2px" }}>
+                  <div style={{ fontSize: "12px", color: "#5f6f53", marginTop: "2px" }}>
                     12-month forecast for single well
                   </div>
                 </div>
@@ -249,11 +249,11 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
               {/* District Summary Option */}
               <div
                 style={{
-                  border: "2px solid #e5e7eb",
+                  border: "2px solid #dde6cf",
                   borderRadius: "10px",
                   padding: "14px 16px",
                   cursor: "not-allowed",
-                  background: "#f9fafb",
+                  background: "#f7fbef",
                   display: "flex",
                   alignItems: "center",
                   gap: "12px",
@@ -264,11 +264,11 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
                   width: "20px",
                   height: "20px",
                   borderRadius: "50%",
-                  border: "2px solid #d1d5db",
+                  border: "2px solid #c8d4b8",
                   flexShrink: 0,
                 }} />
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: "14px", fontWeight: 600, color: "#1f2937" }}>
+                  <div style={{ fontSize: "14px", fontWeight: 600, color: "#1b2715" }}>
                     District Summary Report
                   </div>
                   <div style={{ fontSize: "12px", color: "#ef4444", marginTop: "2px", fontWeight: 500 }}>
@@ -293,16 +293,16 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
 
           {/* Data Scope - Display Only */}
           <div>
-            <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#111827", marginBottom: "12px" }}>
+            <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#121b0e", marginBottom: "12px" }}>
               Data Scope
             </label>
             <div style={{
               padding: "12px 16px",
-              border: "2px solid #e5e7eb",
+              border: "2px solid #dde6cf",
               borderRadius: "10px",
-              background: "#f9fafb",
+              background: "#f7fbef",
               fontSize: "14px",
-              color: "#1f2937",
+              color: "#1b2715",
               fontWeight: 500,
             }}>
               {scope === "single" && wellId && `Current Well: ${wellId}`}
@@ -312,7 +312,7 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
 
           {/* Format Selection - THIRD */}
           <div>
-            <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#111827", marginBottom: "12px" }}>
+            <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#121b0e", marginBottom: "12px" }}>
               Export Format
             </label>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
@@ -320,26 +320,26 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
               <div
                 onClick={() => handleFormatChange("pdf")}
                 style={{
-                  border: format === "pdf" ? "2px solid #3b82f6" : "2px solid #e5e7eb",
+                  border: format === "pdf" ? "2px solid #3b7d10" : "2px solid #dde6cf",
                   borderRadius: "10px",
                   padding: "16px",
                   cursor: "pointer",
-                  background: format === "pdf" ? "#eff6ff" : "#ffffff",
+                  background: format === "pdf" ? "#f0f8e0" : "#ffffff",
                   transition: "all 0.2s",
-                  boxShadow: format === "pdf" ? "0 4px 6px rgba(59, 130, 246, 0.1)" : "none",
+                  boxShadow: format === "pdf" ? "0 4px 6px rgba(59, 125, 16, 0.1)" : "none",
                   textAlign: "center",
                 }}
                 onMouseEnter={(e) => {
-                  if (format !== "pdf") e.currentTarget.style.borderColor = "#d1d5db";
+                  if (format !== "pdf") e.currentTarget.style.borderColor = "#c8d4b8";
                 }}
                 onMouseLeave={(e) => {
-                  if (format !== "pdf") e.currentTarget.style.borderColor = "#e5e7eb";
+                  if (format !== "pdf") e.currentTarget.style.borderColor = "#dde6cf";
                 }}
               >
-                <div style={{ fontSize: "14px", fontWeight: 600, color: "#1f2937", marginBottom: "4px" }}>
+                <div style={{ fontSize: "14px", fontWeight: 600, color: "#1b2715", marginBottom: "4px" }}>
                   PDF
                 </div>
-                <div style={{ fontSize: "12px", color: "#6b7280" }}>
+                <div style={{ fontSize: "12px", color: "#5f6f53" }}>
                   Detailed report
                 </div>
               </div>
@@ -349,44 +349,44 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
                 <div
                   onClick={() => handleFormatChange("csv")}
                   style={{
-                    border: format === "csv" ? "2px solid #3b82f6" : "2px solid #e5e7eb",
+                    border: format === "csv" ? "2px solid #3b7d10" : "2px solid #dde6cf",
                     borderRadius: "10px",
                     padding: "16px",
                     cursor: "pointer",
-                    background: format === "csv" ? "#eff6ff" : "#ffffff",
+                    background: format === "csv" ? "#f0f8e0" : "#ffffff",
                     transition: "all 0.2s",
-                    boxShadow: format === "csv" ? "0 4px 6px rgba(59, 130, 246, 0.1)" : "none",
+                    boxShadow: format === "csv" ? "0 4px 6px rgba(59, 125, 16, 0.1)" : "none",
                     textAlign: "center",
                   }}
                   onMouseEnter={(e) => {
-                    if (format !== "csv") e.currentTarget.style.borderColor = "#d1d5db";
+                    if (format !== "csv") e.currentTarget.style.borderColor = "#c8d4b8";
                   }}
                   onMouseLeave={(e) => {
-                    if (format !== "csv") e.currentTarget.style.borderColor = "#e5e7eb";
+                    if (format !== "csv") e.currentTarget.style.borderColor = "#dde6cf";
                   }}
                 >
-                  <div style={{ fontSize: "14px", fontWeight: 600, color: "#1f2937", marginBottom: "4px" }}>
+                  <div style={{ fontSize: "14px", fontWeight: 600, color: "#1b2715", marginBottom: "4px" }}>
                     CSV
                   </div>
-                  <div style={{ fontSize: "12px", color: "#6b7280" }}>
+                  <div style={{ fontSize: "12px", color: "#5f6f53" }}>
                     Raw data
                   </div>
                 </div>
               ) : (
                 <div
                   style={{
-                    border: "2px solid #f3f4f6",
+                    border: "2px solid #eef4e2",
                     borderRadius: "10px",
                     padding: "16px",
-                    background: "#f9fafb",
+                    background: "#f7fbef",
                     opacity: 0.5,
                     textAlign: "center",
                   }}
                 >
-                  <div style={{ fontSize: "14px", fontWeight: 600, color: "#9ca3af", marginBottom: "4px" }}>
+                  <div style={{ fontSize: "14px", fontWeight: 600, color: "#93a285", marginBottom: "4px" }}>
                     CSV
                   </div>
-                  <div style={{ fontSize: "12px", color: "#9ca3af" }}>
+                  <div style={{ fontSize: "12px", color: "#93a285" }}>
                     Single well only
                   </div>
                 </div>
@@ -411,8 +411,8 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
           {downloadUrl && !error && (
             <div style={{
               padding: "12px",
-              background: "#d1fae5",
-              color: "#065f46",
+              background: "#eaf6d4",
+              color: "#1f4209",
               borderRadius: "8px",
               fontSize: "13px",
             }}>
@@ -428,8 +428,8 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
               style={{
                 flex: 1,
                 padding: "12px",
-                background: loading ? "#e5e7eb" : "#10b981",
-                color: "#fff",
+                background: loading ? "#dde6cf" : "#121b0e",
+                color: loading ? "#5f6f53" : "#b6f24c",
                 border: "none",
                 borderRadius: "8px",
                 fontSize: "14px",
@@ -444,8 +444,8 @@ export default function ExportModal({ wellId, district, onClose }: ExportModalPr
               style={{
                 padding: "12px 24px",
                 background: "#fff",
-                color: "#374151",
-                border: "1px solid #d1d5db",
+                color: "#2e3c25",
+                border: "1px solid #c8d4b8",
                 borderRadius: "8px",
                 fontSize: "14px",
                 fontWeight: 600,

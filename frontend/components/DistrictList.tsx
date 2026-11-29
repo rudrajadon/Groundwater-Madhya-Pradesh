@@ -29,7 +29,7 @@ export default function DistrictList({ onDistrictClick, selectedDistrict }: Dist
   }, []);
 
   const getDistrictColor = (district: DistrictStress) => {
-    if (district.total_wells < 30) return "#9ca3af"; // gray
+    if (district.total_wells < 30) return "#93a285"; // gray
     if (district.critical_pct >= 20) return "#dc2626"; // red
     if (district.critical_pct >= 12) return "#ea580c"; // red-orange
     if (district.critical_pct >= 8) return "#f97316"; // orange
@@ -52,7 +52,7 @@ export default function DistrictList({ onDistrictClick, selectedDistrict }: Dist
 
   if (loading) {
     return (
-      <div style={{ padding: 20, textAlign: "center", color: "#6b7280" }}>
+      <div style={{ padding: 20, textAlign: "center", color: "#5f6f53" }}>
         Loading districts...
       </div>
     );
@@ -73,7 +73,7 @@ export default function DistrictList({ onDistrictClick, selectedDistrict }: Dist
         onClick={() => setIsOpen(!isOpen)}
         style={{
           background: "#fff",
-          border: "1px solid #e2e8f0",
+          border: "1px solid #dde6cf",
           borderRadius: "12px",
           padding: "14px 16px",
           cursor: "pointer",
@@ -85,19 +85,19 @@ export default function DistrictList({ onDistrictClick, selectedDistrict }: Dist
           boxShadow: isOpen ? "0 4px 12px rgba(0,0,0,0.08)" : "0 1px 3px rgba(0,0,0,0.02)",
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.borderColor = "#cbd5e1";
+          e.currentTarget.style.borderColor = "#c8d4b8";
           e.currentTarget.style.boxShadow = "0 4px 12px rgba(0,0,0,0.08)";
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.borderColor = "#e2e8f0";
+          e.currentTarget.style.borderColor = "#dde6cf";
           e.currentTarget.style.boxShadow = isOpen ? "0 4px 12px rgba(0,0,0,0.08)" : "0 1px 3px rgba(0,0,0,0.02)";
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <span style={{ fontSize: 14, fontWeight: 600, color: "#0f172a" }}>
+          <span style={{ fontSize: 14, fontWeight: 600, color: "#121b0e" }}>
             {selectedDistrict || "All Districts"}
           </span>
-          <span style={{ fontSize: 12, color: "#64748b", fontWeight: 500 }}>
+          <span style={{ fontSize: 12, color: "#5f6f53", fontWeight: 500 }}>
             {districts.length} districts available
           </span>
         </div>
@@ -114,7 +114,7 @@ export default function DistrictList({ onDistrictClick, selectedDistrict }: Dist
         >
           <path
             d="M4 6L8 10L12 6"
-            stroke="#64748b"
+            stroke="#5f6f53"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -128,7 +128,7 @@ export default function DistrictList({ onDistrictClick, selectedDistrict }: Dist
           style={{
             marginTop: 10,
             background: "#fff",
-            border: "1px solid #e2e8f0",
+            border: "1px solid #dde6cf",
             borderRadius: "12px",
             maxHeight: "360px",
             overflowY: "auto",
@@ -148,9 +148,9 @@ export default function DistrictList({ onDistrictClick, selectedDistrict }: Dist
                 }}
                 style={{
                   width: "100%",
-                  background: isSelected ? "#eff6ff" : "#fff",
+                  background: isSelected ? "#f0f8e0" : "#fff",
                   border: "none",
-                  borderBottom: index < districts.length - 1 ? "1px solid #f1f5f9" : "none",
+                  borderBottom: index < districts.length - 1 ? "1px solid #eef4e2" : "none",
                   padding: "14px 16px",
                   cursor: "pointer",
                   textAlign: "left",
@@ -158,7 +158,7 @@ export default function DistrictList({ onDistrictClick, selectedDistrict }: Dist
                 }}
                 onMouseEnter={(e) => {
                   if (!isSelected) {
-                    e.currentTarget.style.background = "#f8fafc";
+                    e.currentTarget.style.background = "#f7fbef";
                   }
                 }}
                 onMouseLeave={(e) => {
@@ -176,10 +176,10 @@ export default function DistrictList({ onDistrictClick, selectedDistrict }: Dist
                   }}
                 >
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 14, fontWeight: 600, color: "#0f172a" }}>
+                    <div style={{ fontSize: 14, fontWeight: 600, color: "#121b0e" }}>
                       {district.district}
                     </div>
-                    <div style={{ fontSize: 12, color: "#64748b", marginTop: 3 }}>
+                    <div style={{ fontSize: 12, color: "#5f6f53", marginTop: 3 }}>
                       {district.total_wells} wells
                     </div>
                   </div>
@@ -220,7 +220,7 @@ export default function DistrictList({ onDistrictClick, selectedDistrict }: Dist
                   <div
                     style={{
                       fontSize: 11,
-                      color: "#94a3b8",
+                      color: "#93a285",
                       fontStyle: "italic",
                       marginTop: 6,
                     }}

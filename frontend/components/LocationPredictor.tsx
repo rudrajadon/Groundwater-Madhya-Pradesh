@@ -125,10 +125,10 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
         {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
           <div>
-            <h2 style={{ margin: 0, fontSize: "20px", fontWeight: 600, color: "#111827" }}>
+            <h2 style={{ margin: 0, fontSize: "20px", fontWeight: 600, color: "#121b0e" }}>
               Custom Location Predictor
             </h2>
-            <p style={{ margin: "4px 0 0 0", fontSize: "13px", color: "#6b7280" }}>
+            <p style={{ margin: "4px 0 0 0", fontSize: "13px", color: "#5f6f53" }}>
               Get groundwater forecast for any location in Madhya Pradesh
             </p>
           </div>
@@ -139,7 +139,7 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
               border: "none",
               fontSize: "24px",
               cursor: "pointer",
-              color: "#6b7280",
+              color: "#5f6f53",
               padding: "4px 8px",
             }}
           >
@@ -159,7 +159,7 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
               justifyContent: "center",
               gap: "8px",
               padding: "12px",
-              background: gpsLoading ? "#e5e7eb" : "#3b82f6",
+              background: gpsLoading ? "#dde6cf" : "#3b7d10",
               color: "#fff",
               border: "none",
               borderRadius: "8px",
@@ -172,15 +172,15 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
           </button>
 
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <div style={{ flex: 1, height: "1px", background: "#e5e7eb" }}></div>
-            <span style={{ fontSize: "12px", color: "#9ca3af" }}>OR</span>
-            <div style={{ flex: 1, height: "1px", background: "#e5e7eb" }}></div>
+            <div style={{ flex: 1, height: "1px", background: "#dde6cf" }}></div>
+            <span style={{ fontSize: "12px", color: "#93a285" }}>OR</span>
+            <div style={{ flex: 1, height: "1px", background: "#dde6cf" }}></div>
           </div>
 
           {/* Manual Input */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
             <div>
-              <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#111827", marginBottom: "8px" }}>
+              <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#121b0e", marginBottom: "8px" }}>
                 Latitude (°N)
               </label>
               <input
@@ -195,16 +195,16 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
                 style={{
                   width: "100%",
                   padding: "8px 12px",
-                  border: "1px solid #d1d5db",
+                  border: "1px solid #c8d4b8",
                   borderRadius: "8px",
                   fontSize: "14px",
                   boxSizing: "border-box",
                 }}
               />
-              <span style={{ fontSize: "11px", color: "#9ca3af" }}>21.0 - 26.9</span>
+              <span style={{ fontSize: "11px", color: "#93a285" }}>21.0 - 26.9</span>
             </div>
             <div>
-              <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#111827", marginBottom: "8px" }}>
+              <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#121b0e", marginBottom: "8px" }}>
                 Longitude (°E)
               </label>
               <input
@@ -219,19 +219,19 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
                 style={{
                   width: "100%",
                   padding: "8px 12px",
-                  border: "1px solid #d1d5db",
+                  border: "1px solid #c8d4b8",
                   borderRadius: "8px",
                   fontSize: "14px",
                   boxSizing: "border-box",
                 }}
               />
-              <span style={{ fontSize: "11px", color: "#9ca3af" }}>74.0 - 82.8</span>
+              <span style={{ fontSize: "11px", color: "#93a285" }}>74.0 - 82.8</span>
             </div>
           </div>
 
           {/* K Neighbors Slider */}
           <div>
-            <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#111827", marginBottom: "8px" }}>
+            <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#121b0e", marginBottom: "8px" }}>
               Nearest Wells: {kNeighbors}
             </label>
             <input
@@ -242,7 +242,7 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
               onChange={(e) => setKNeighbors(parseInt(e.target.value))}
               style={{ width: "100%" }}
             />
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "#9ca3af" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "#93a285" }}>
               <span>3 (less smooth)</span>
               <span>10 (more smooth)</span>
             </div>
@@ -267,8 +267,8 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
             disabled={loading || !lat || !lon}
             style={{
               padding: "12px",
-              background: loading || !lat || !lon ? "#e5e7eb" : "#10b981",
-              color: "#fff",
+              background: loading || !lat || !lon ? "#dde6cf" : "#121b0e",
+              color: loading || !lat || !lon ? "#5f6f53" : "#b6f24c",
               border: "none",
               borderRadius: "8px",
               fontSize: "14px",
@@ -290,13 +290,13 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
               borderRadius: "8px",
               border: "2px solid #bbf7d0",
             }}>
-              <div style={{ fontSize: "12px", fontWeight: 600, textTransform: "uppercase", color: "#6b7280", marginBottom: "4px" }}>
+              <div style={{ fontSize: "12px", fontWeight: 600, textTransform: "uppercase", color: "#5f6f53", marginBottom: "4px" }}>
                 Custom Location
               </div>
               <div style={{ fontSize: "18px", fontWeight: 700, color: "#16a34a", marginBottom: "8px" }}>
                 {parseFloat(lat).toFixed(4)}°N, {parseFloat(lon).toFixed(4)}°E
               </div>
-              <div style={{ fontSize: "13px", color: "#374151" }}>
+              <div style={{ fontSize: "13px", color: "#2e3c25" }}>
                 {forecast.aquifer_zone} • Interpolated from {nearestWells.count} wells
               </div>
             </div>
@@ -305,16 +305,16 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
             <div style={{
               background: forecast.trend_label === "Critical" ? "#fef2f2"
                 : forecast.trend_label === "Watch" ? "#fffbeb"
-                : forecast.trend_label === "Stable" ? "#f0fdf4" : "#f9fafb",
+                : forecast.trend_label === "Stable" ? "#f0fdf4" : "#f7fbef",
               padding: "16px",
               borderRadius: "8px",
               border: `2px solid ${
                 forecast.trend_label === "Critical" ? "#fecaca"
                 : forecast.trend_label === "Watch" ? "#fde68a"
-                : forecast.trend_label === "Stable" ? "#bbf7d0" : "#e5e7eb"
+                : forecast.trend_label === "Stable" ? "#bbf7d0" : "#dde6cf"
               }`,
             }}>
-              <div style={{ fontSize: "12px", fontWeight: 600, textTransform: "uppercase", color: "#6b7280", marginBottom: "4px" }}>
+              <div style={{ fontSize: "12px", fontWeight: 600, textTransform: "uppercase", color: "#5f6f53", marginBottom: "4px" }}>
                 Forecast Trend
               </div>
               <div style={{
@@ -322,12 +322,12 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
                 fontWeight: 700,
                 color: forecast.trend_label === "Critical" ? "#dc2626"
                   : forecast.trend_label === "Watch" ? "#d97706"
-                  : forecast.trend_label === "Stable" ? "#16a34a" : "#6b7280",
+                  : forecast.trend_label === "Stable" ? "#16a34a" : "#5f6f53",
                 marginBottom: "8px",
               }}>
                 {forecast.trend_label}
               </div>
-              <p style={{ margin: 0, fontSize: "13px", color: "#374151", lineHeight: "1.5" }}>
+              <p style={{ margin: 0, fontSize: "13px", color: "#2e3c25", lineHeight: "1.5" }}>
                 {forecast.recommendation}
               </p>
             </div>
@@ -339,12 +339,12 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
                 style={{
                   width: "100%",
                   padding: "12px",
-                  background: "#f3f4f6",
-                  border: "1px solid #d1d5db",
+                  background: "#eef4e2",
+                  border: "1px solid #c8d4b8",
                   borderRadius: "8px",
                   fontSize: "13px",
                   fontWeight: 600,
-                  color: "#374151",
+                  color: "#2e3c25",
                   cursor: "pointer",
                   display: "flex",
                   justifyContent: "space-between",
@@ -357,7 +357,7 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
 
               {showWellsInfo && (
                 <div style={{ marginTop: "8px", fontSize: "12px" }}>
-                  <div style={{ marginBottom: "8px", color: "#6b7280" }}>
+                  <div style={{ marginBottom: "8px", color: "#5f6f53" }}>
                     Avg Distance: {nearestWells.avg_distance_km} km • Max: {nearestWells.max_distance_km} km
                   </div>
                   <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -368,16 +368,16 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
                           background: "#fff",
                           padding: "8px",
                           borderRadius: "4px",
-                          border: "1px solid #e5e7eb",
+                          border: "1px solid #dde6cf",
                         }}
                       >
-                        <div style={{ fontWeight: 600, color: "#111827" }}>
+                        <div style={{ fontWeight: 600, color: "#121b0e" }}>
                           {idx + 1}. {well.well_id}
                         </div>
-                        <div style={{ color: "#6b7280", marginTop: "2px" }}>
+                        <div style={{ color: "#5f6f53", marginTop: "2px" }}>
                           {well.distance_km.toFixed(2)} km away • Weight: {(well.interpolation_weight * 100).toFixed(1)}%
                         </div>
-                        <div style={{ color: "#9ca3af", fontSize: "11px", marginTop: "2px" }}>
+                        <div style={{ color: "#93a285", fontSize: "11px", marginTop: "2px" }}>
                           {well.geology_type} • {well.block}
                         </div>
                       </div>
@@ -392,9 +392,9 @@ export default function LocationPredictor({ onClose, initialLat, initialLon }: L
               background: "#fff",
               padding: "16px",
               borderRadius: "8px",
-              border: "1px solid #e5e7eb",
+              border: "1px solid #dde6cf",
             }}>
-              <h4 style={{ margin: "0 0 12px 0", fontSize: "14px", fontWeight: 600, color: "#111827" }}>
+              <h4 style={{ margin: "0 0 12px 0", fontSize: "14px", fontWeight: 600, color: "#121b0e" }}>
                 12-Month Forecast with Uncertainty
               </h4>
               <ForecastChart data={forecast.forecast} />

@@ -101,7 +101,7 @@ function WellHeatMapLayer({ wells, districtGeometry }: { wells: WellData[], dist
       const districtLayer = L.geoJSON(districtGeometry, {
         style: {
           fill: false,
-          color: '#374151',
+          color: '#2e3c25',
           weight: 2,
           opacity: 1
         },
@@ -384,7 +384,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
       return {
         fillColor: '#9ca3af',
         fillOpacity: 0.6,
-        color: '#374151',
+        color: '#2e3c25',
         weight: 1,
         opacity: 1
       };
@@ -421,7 +421,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
     return {
       fillColor: fillColor,
       fillOpacity: 0.7,
-      color: '#374151',
+      color: '#2e3c25',
       weight: 1,
       opacity: 1
     };
@@ -432,15 +432,15 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
     
     // Tooltip
     layer.bindTooltip(
-      `<div style="font-family: system-ui; font-size: 12px;">
+      `<div style="font-family: var(--font-sans); font-size: 12px;">
         <strong style="font-size: 14px;">${props.district}</strong><br/>
         ${props.total_wells >= 30
           ? `<span style="color: ${props.risk_color}; font-weight: bold;">${props.risk_level} Risk</span><br/>
              Wells: ${props.total_wells} (${props.critical_count} critical, ${props.watch_count} watch)`
           : props.total_wells > 0
-            ? `<span style="color: #6b7280; font-weight: bold;">Insufficient Data (${props.total_wells} wells)</span><br/>
+            ? `<span style="color: #5f6f53; font-weight: bold;">Insufficient Data (${props.total_wells} wells)</span><br/>
                <span style="font-size: 11px;">Requires ≥30 wells for risk assessment</span>`
-            : `<span style="color: #6b7280; font-weight: bold;">No Monitoring Data</span>`
+            : `<span style="color: #5f6f53; font-weight: bold;">No Monitoring Data</span>`
         }
       </div>`,
       { sticky: true }
@@ -519,14 +519,14 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
         <div style={{
           width: '48px',
           height: '48px',
-          border: '4px solid #e5e7eb',
-          borderTop: '4px solid #667eea',
+          border: '4px solid #dde6cf',
+          borderTop: '4px solid #3b7d10',
           borderRadius: '50%',
           animation: 'spin 1s linear infinite'
         }}></div>
         <div style={{
           fontSize: '1rem',
-          color: '#6b7280',
+          color: '#5f6f53',
           fontWeight: 500
         }}>
           Loading district stress data...
@@ -620,7 +620,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
               alignItems: "center",
               justifyContent: "center",
               fontSize: "24px",
-              color: "#374151",
+              color: "#2e3c25",
             }}
             aria-label="Expand legend"
             title="Expand legend"
@@ -637,12 +637,12 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
               alignItems: "center", 
               marginBottom: "8px",
               paddingBottom: "6px",
-              borderBottom: "1px solid #e5e7eb"
+              borderBottom: "1px solid #dde6cf"
             }}>
               <div style={{ 
                 fontSize: "13px", 
                 fontWeight: 700, 
-                color: "#111827",
+                color: "#121b0e",
                 flex: 1
               }}>
                 GW Risk
@@ -656,7 +656,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
                   cursor: "pointer",
                   padding: "0 3px",
                   fontSize: "18px",
-                  color: "#6b7280",
+                  color: "#5f6f53",
                   lineHeight: 1,
                 }}
                 aria-label="Minimize legend"
@@ -676,7 +676,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
                   borderRadius: "2px",
                   flexShrink: 0
                 }}></div>
-                <span style={{ fontSize: "10px", color: "#374151" }}>Critical (≥4% critical OR ≥12% not stable)</span>
+                <span style={{ fontSize: "10px", color: "#2e3c25" }}>Critical (≥4% critical OR ≥12% not stable)</span>
               </div>
               
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -687,7 +687,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
                   borderRadius: "2px",
                   flexShrink: 0
                 }}></div>
-                <span style={{ fontSize: "10px", color: "#374151" }}>High (2-4% critical OR 8-12% not stable)</span>
+                <span style={{ fontSize: "10px", color: "#2e3c25" }}>High (2-4% critical OR 8-12% not stable)</span>
               </div>
               
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -698,7 +698,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
                   borderRadius: "2px",
                   flexShrink: 0
                 }}></div>
-                <span style={{ fontSize: "10px", color: "#374151" }}>Moderate (1-2% critical OR 4-8% not stable)</span>
+                <span style={{ fontSize: "10px", color: "#2e3c25" }}>Moderate (1-2% critical OR 4-8% not stable)</span>
               </div>
               
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
@@ -709,7 +709,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
                   borderRadius: "2px",
                   flexShrink: 0
                 }}></div>
-                <span style={{ fontSize: "10px", color: "#374151" }}>Low (&lt;1% critical AND &lt;4% not stable)</span>
+                <span style={{ fontSize: "10px", color: "#2e3c25" }}>Low (&lt;1% critical AND &lt;4% not stable)</span>
               </div>
               
               <div style={{ 
@@ -718,7 +718,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
                 gap: "6px",
                 paddingTop: "5px",
                 marginTop: "5px",
-                borderTop: "1px solid #e5e7eb"
+                borderTop: "1px solid #dde6cf"
               }}>
                 <div style={{ 
                   width: "16px", 
@@ -727,7 +727,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
                   borderRadius: "2px",
                   flexShrink: 0
                 }}></div>
-                <span style={{ fontSize: "10px", color: "#374151" }}>No Data</span>
+                <span style={{ fontSize: "10px", color: "#2e3c25" }}>No Data</span>
               </div>
             </div>
 
@@ -735,9 +735,9 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
               <div style={{ 
                 marginTop: "8px", 
                 paddingTop: "8px", 
-                borderTop: "1px solid #e5e7eb", 
+                borderTop: "1px solid #dde6cf", 
                 fontSize: "9px", 
-                color: "#6b7280",
+                color: "#5f6f53",
                 textAlign: "center"
               }}>
                 {stressData.features.length} districts
@@ -781,7 +781,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
                 border: "none",
                 fontSize: "1.5rem",
                 cursor: "pointer",
-                color: "#6b7280",
+                color: "#5f6f53",
                 padding: "0 4px",
                 lineHeight: 1
               }}
@@ -832,12 +832,12 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
               </div>
             </>
           ) : selectedDistrict.total_wells > 0 ? (
-            <div style={{ fontSize: "0.875rem", color: "#6b7280" }}>
+            <div style={{ fontSize: "0.875rem", color: "#5f6f53" }}>
               <p><strong>Wells:</strong> {selectedDistrict.total_wells}</p>
               <p style={{ marginTop: "8px" }}>This district has monitoring wells but requires at least 30 wells for reliable risk assessment.</p>
             </div>
           ) : (
-            <div style={{ fontSize: "0.875rem", color: "#6b7280" }}>
+            <div style={{ fontSize: "0.875rem", color: "#5f6f53" }}>
               <p>No monitoring wells currently installed in this district.</p>
             </div>
           )}

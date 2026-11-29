@@ -120,7 +120,7 @@ export default function MobileWellDrawer({
           right: 0,
           bottom: 0,
           height: drawerHeight === 'full' ? '90vh' : '60vh',
-          background: darkMode ? '#1e293b' : '#ffffff',
+          background: darkMode ? '#1b2715' : '#ffffff',
           borderTopLeftRadius: '24px',
           borderTopRightRadius: '24px',
           zIndex: 1501, // Lower than export modal (2000)
@@ -150,7 +150,7 @@ export default function MobileWellDrawer({
             style={{
               width: '48px',
               height: '4px',
-              background: darkMode ? '#475569' : '#cbd5e1',
+              background: darkMode ? '#46563b' : '#c8d4b8',
               borderRadius: '2px',
             }}
           />
@@ -164,9 +164,9 @@ export default function MobileWellDrawer({
             top: '16px',
             right: '16px',
             background: darkMode 
-              ? 'linear-gradient(135deg, #475569 0%, #334155 100%)' 
-              : 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)',
-            border: darkMode ? '1px solid #64748b' : '1px solid #cbd5e1',
+              ? 'linear-gradient(135deg, #46563b 0%, #2e3c25 100%)' 
+              : 'linear-gradient(135deg, #f7fbef 0%, #dde6cf 100%)',
+            border: darkMode ? '1px solid #5f6f53' : '1px solid #c8d4b8',
             borderRadius: '50%',
             width: '36px',
             height: '36px',
@@ -177,7 +177,7 @@ export default function MobileWellDrawer({
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            color: darkMode ? '#f8fafc' : '#475569',
+            color: darkMode ? '#f7fbef' : '#46563b',
             zIndex: 10,
             boxShadow: darkMode 
               ? '0 2px 8px rgba(0, 0, 0, 0.3)' 
@@ -196,8 +196,8 @@ export default function MobileWellDrawer({
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.background = darkMode
-              ? 'linear-gradient(135deg, #64748b 0%, #475569 100%)'
-              : 'linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%)';
+              ? 'linear-gradient(135deg, #5f6f53 0%, #46563b 100%)'
+              : 'linear-gradient(135deg, #dde6cf 0%, #c8d4b8 100%)';
             e.currentTarget.style.boxShadow = darkMode
               ? '0 4px 12px rgba(0, 0, 0, 0.4)'
               : '0 4px 12px rgba(0, 0, 0, 0.15)';
@@ -225,7 +225,7 @@ export default function MobileWellDrawer({
             <div style={{
               padding: "40px 20px",
               textAlign: "center",
-              color: darkMode ? "#94a3b8" : "#64748b",
+              color: darkMode ? "#93a285" : "#5f6f53",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -234,8 +234,8 @@ export default function MobileWellDrawer({
               <div style={{
                 width: "40px",
                 height: "40px",
-                border: `3px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
-                borderTopColor: "#3b82f6",
+                border: `3px solid ${darkMode ? "#2e3c25" : "#dde6cf"}`,
+                borderTopColor: "#3b7d10",
                 borderRadius: "50%",
                 animation: "spin 0.8s linear infinite",
               }} />
@@ -261,16 +261,16 @@ export default function MobileWellDrawer({
             <>
               {/* Well Info Card */}
               <div style={{
-                background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                background: "linear-gradient(135deg, #1f4209 0%, #2d6110 55%, #3b7d10 100%)",
                 padding: "20px",
                 borderRadius: "16px",
                 color: "white",
-                boxShadow: "0 10px 25px rgba(102, 126, 234, 0.3)",
+                boxShadow: "0 10px 25px rgba(59, 125, 16, 0.3)",
               }}>
-                <div style={{ fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", opacity: 0.9, marginBottom: 6 }}>
+                <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.12em", color: "#b6f24c", marginBottom: 6 }}>
                   Well ID
                 </div>
-                <h3 style={{ margin: 0, fontSize: 18, fontWeight: 700, lineHeight: "1.3", wordBreak: "break-word" }}>
+                <h3 style={{ margin: 0, fontFamily: "var(--font-mono)", fontSize: 19, fontWeight: 600, lineHeight: "1.3", wordBreak: "break-word" }}>
                   {pointForecast.well_id.startsWith('POINT_') ? (
                     (() => {
                       const parts = pointForecast.well_id.replace('POINT_', '').split('_');
@@ -303,8 +303,8 @@ export default function MobileWellDrawer({
                   style={{
                     marginTop: "14px",
                     padding: "10px 16px",
-                    background: "rgba(255,255,255,0.95)",
-                    color: "#667eea",
+                    background: "#b6f24c",
+                    color: "#121b0e",
                     border: "none",
                     borderRadius: "10px",
                     fontSize: "12px",
@@ -327,13 +327,13 @@ export default function MobileWellDrawer({
               <div style={{
                 background: pointForecast.trend_label === "Critical" ? "#fef2f2"
                   : pointForecast.trend_label === "Watch" ? "#fffbeb"
-                  : pointForecast.trend_label === "Stable" ? "#f0fdf4" : "#f8fafc",
+                  : pointForecast.trend_label === "Stable" ? "#f0fdf4" : "#f7fbef",
                 padding: "20px",
                 borderRadius: "16px",
                 border: `2px solid ${
                   pointForecast.trend_label === "Critical" ? "#fecaca"
                   : pointForecast.trend_label === "Watch" ? "#fde68a"
-                  : pointForecast.trend_label === "Stable" ? "#bbf7d0" : "#e2e8f0"
+                  : pointForecast.trend_label === "Stable" ? "#bbf7d0" : "#dde6cf"
                 }`
               }}>
                 <div style={{
@@ -341,7 +341,7 @@ export default function MobileWellDrawer({
                   fontWeight: 700,
                   textTransform: "uppercase",
                   letterSpacing: "0.08em",
-                  color: "#64748b",
+                  color: "#5f6f53",
                   marginBottom: 6
                 }}>
                   Status
@@ -351,13 +351,13 @@ export default function MobileWellDrawer({
                   fontWeight: 800,
                   color: pointForecast.trend_label === "Critical" ? "#dc2626"
                     : pointForecast.trend_label === "Watch" ? "#d97706"
-                    : pointForecast.trend_label === "Stable" ? "#16a34a" : "#64748b",
+                    : pointForecast.trend_label === "Stable" ? "#16a34a" : "#5f6f53",
                   marginBottom: 10,
                   letterSpacing: "-0.02em"
                 }}>
                   {pointForecast.trend_label}
                 </div>
-                <p style={{ margin: 0, fontSize: 12, color: "#475569", lineHeight: "1.6" }}>
+                <p style={{ margin: 0, fontSize: 12, color: "#46563b", lineHeight: "1.6" }}>
                   {pointForecast.recommendation}
                 </p>
               </div>
@@ -365,25 +365,25 @@ export default function MobileWellDrawer({
               {/* Historical Chart */}
               {history.length > 0 && (
                 <div style={{
-                  background: darkMode ? "#334155" : "#fff",
+                  background: darkMode ? "#2e3c25" : "#fff",
                   padding: "20px",
                   borderRadius: "16px",
-                  border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+                  border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
                 }}>
-                  <h4 style={{ margin: "0 0 14px 0", fontSize: 14, fontWeight: 600, color: darkMode ? "#f8fafc" : "#0f172a" }}>
+                  <h4 style={{ margin: "0 0 14px 0", fontSize: 14, fontWeight: 600, color: darkMode ? "#f7fbef" : "#121b0e" }}>
                     Historical Water Levels
                   </h4>
                   <ResponsiveContainer width="100%" height={200}>
                     <LineChart data={historyChartData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#475569" : "#e2e8f0"} />
+                      <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#46563b" : "#dde6cf"} />
                       <XAxis 
                         dataKey="date" 
-                        tick={{ fontSize: 10, fill: darkMode ? "#94a3b8" : "#64748b" }}
-                        stroke={darkMode ? "#475569" : "#cbd5e1"}
+                        tick={{ fontSize: 10, fill: darkMode ? "#93a285" : "#5f6f53" }}
+                        stroke={darkMode ? "#46563b" : "#c8d4b8"}
                       />
                       <YAxis 
-                        tick={{ fontSize: 10, fill: darkMode ? "#94a3b8" : "#64748b" }}
-                        stroke={darkMode ? "#475569" : "#cbd5e1"}
+                        tick={{ fontSize: 10, fill: darkMode ? "#93a285" : "#5f6f53" }}
+                        stroke={darkMode ? "#46563b" : "#c8d4b8"}
                         domain={[(dataMin: number) => {
                           const values = historyChartData.map(d => d.head).filter(v => v != null);
                           const min = Math.min(...values);
@@ -402,13 +402,13 @@ export default function MobileWellDrawer({
                       />
                       <Tooltip 
                         contentStyle={{
-                          background: darkMode ? "#1e293b" : "#fff",
-                          border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+                          background: darkMode ? "#1b2715" : "#fff",
+                          border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
                           borderRadius: "8px",
                           fontSize: 11
                         }}
                       />
-                      <Line type="monotone" dataKey="head" stroke="#3b82f6" strokeWidth={2} name="Head (MSL)" dot={false} />
+                      <Line type="monotone" dataKey="head" stroke={darkMode ? "#b6f24c" : "#3b7d10"} strokeWidth={2} name="Head (MSL)" dot={false} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
@@ -417,12 +417,12 @@ export default function MobileWellDrawer({
               {/* Forecast Chart */}
               {pointForecast.forecast && pointForecast.forecast.length > 0 && (
                 <div style={{
-                  background: darkMode ? "#334155" : "#fff",
+                  background: darkMode ? "#2e3c25" : "#fff",
                   padding: "20px",
                   borderRadius: "16px",
-                  border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+                  border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
                 }}>
-                  <h4 style={{ margin: "0 0 14px 0", fontSize: 14, fontWeight: 600, color: darkMode ? "#f8fafc" : "#0f172a" }}>
+                  <h4 style={{ margin: "0 0 14px 0", fontSize: 14, fontWeight: 600, color: darkMode ? "#f7fbef" : "#121b0e" }}>
                     12-Month Forecast
                   </h4>
                   <ForecastChart forecast={pointForecast.forecast} darkMode={darkMode} compact={true} />
@@ -432,12 +432,12 @@ export default function MobileWellDrawer({
               {/* Rainfall Chart */}
               {rainfall.length > 0 && (
                 <div style={{
-                  background: darkMode ? "#334155" : "#fff",
+                  background: darkMode ? "#2e3c25" : "#fff",
                   padding: "20px",
                   borderRadius: "16px",
-                  border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+                  border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
                 }}>
-                  <h4 style={{ margin: "0 0 14px 0", fontSize: 14, fontWeight: 600, color: darkMode ? "#f8fafc" : "#0f172a" }}>
+                  <h4 style={{ margin: "0 0 14px 0", fontSize: 14, fontWeight: 600, color: darkMode ? "#f7fbef" : "#121b0e" }}>
                     Rainfall History
                   </h4>
                   <RainfallChart rainfall={rainfall} darkMode={darkMode} compact={true} />
@@ -447,10 +447,10 @@ export default function MobileWellDrawer({
               {/* CMIP6 Predicted Rainfall Forecast */}
               {rainfallForecast && rainfallForecast.forecast.length > 0 && (
                 <div style={{
-                  background: darkMode ? "#334155" : "#fff",
+                  background: darkMode ? "#2e3c25" : "#fff",
                   padding: "20px",
                   borderRadius: "16px",
-                  border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+                  border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
                 }}>
                   <RainfallForecastChart
                     forecast={rainfallForecast.forecast}

@@ -21,7 +21,7 @@ export default function StressMapPage() {
         {/* Header */}
         <header
           style={{
-            background: "#1e40af",
+            background: "#1f4209",
             color: "white",
             padding: "1rem 2rem",
             boxShadow: "0 2px 4px rgba(0,0,0,0.1)",

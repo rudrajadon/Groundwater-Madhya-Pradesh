@@ -68,8 +68,8 @@ export default function WellDetail() {
           onClick={() => router.push("/")} 
           className="back-button"
           style={{
-            color: darkMode ? "#cbd5e1" : "#475569",
-            borderColor: darkMode ? "#475569" : "#cbd5e1",
+            color: darkMode ? "#c8d4b8" : "#46563b",
+            borderColor: darkMode ? "#46563b" : "#c8d4b8",
           }}
         >
           &larr; Back to map

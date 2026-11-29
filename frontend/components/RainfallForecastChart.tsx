@@ -34,7 +34,7 @@ function barColor(mm: number, dark: boolean): string {
   if (mm >= 300) return dark ? "#1d4ed8" : "#1e40af";  // deep blue - heavy
   if (mm >= 100) return dark ? "#3b82f6" : "#2563eb";  // blue - moderate
   if (mm >= 20)  return dark ? "#93c5fd" : "#60a5fa";  // light blue - light
-  return dark ? "#475569" : "#cbd5e1";                  // gray - dry
+  return dark ? "#46563b" : "#c8d4b8";                  // gray - dry
 }
 
 export default function RainfallForecastChart({ forecast, scenario, darkMode = false, note }: Props) {
@@ -48,10 +48,10 @@ export default function RainfallForecastChart({ forecast, scenario, darkMode = f
   const maxMm = Math.max(...data.map((d) => d.mm));
   const totalMm = data.reduce((s, d) => s + d.mm, 0);
 
-  const textColor   = darkMode ? "#d1d5db" : "#374151";
-  const gridColor   = darkMode ? "#374151" : "#e5e7eb";
-  const bgColor     = darkMode ? "#1f2937" : "#ffffff";
-  const borderColor = darkMode ? "#374151" : "#e5e7eb";
+  const textColor   = darkMode ? "#c8d4b8" : "#2e3c25";
+  const gridColor   = darkMode ? "#2e3c25" : "#dde6cf";
+  const bgColor     = darkMode ? "#1b2715" : "#ffffff";
+  const borderColor = darkMode ? "#2e3c25" : "#dde6cf";
 
   return (
     <div>
@@ -119,7 +119,7 @@ export default function RainfallForecastChart({ forecast, scenario, darkMode = f
           { color: darkMode ? "#1d4ed8" : "#1e40af", label: "≥ 300 mm (heavy)" },
           { color: darkMode ? "#3b82f6" : "#2563eb", label: "100–300 mm (moderate)" },
           { color: darkMode ? "#93c5fd" : "#60a5fa", label: "20–100 mm (light)" },
-          { color: darkMode ? "#475569" : "#cbd5e1", label: "< 20 mm (dry)" },
+          { color: darkMode ? "#46563b" : "#c8d4b8", label: "< 20 mm (dry)" },
         ].map((item) => (
           <span key={item.label} style={{ display: "flex", alignItems: "center", gap: 4 }}>
             <span style={{ display: "inline-block", width: 10, height: 10, borderRadius: 2, background: item.color }} />

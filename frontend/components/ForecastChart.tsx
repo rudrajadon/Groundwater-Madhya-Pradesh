@@ -35,17 +35,17 @@ export default function ForecastChart({
   return (
     <ResponsiveContainer width="100%" height={compact ? 200 : 340}>
       <LineChart data={chartData} margin={{ top: 5, right: compact ? 10 : 20, bottom: compact ? 10 : 20, left: compact ? 5 : 10 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#475569" : "#e2e8f0"} />
+        <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#46563b" : "#dde6cf"} />
         <XAxis 
           dataKey="month" 
           label={compact ? undefined : { 
             value: 'Months Ahead', 
             position: 'insideBottom', 
             offset: -8,
-            style: { fontSize: 12, fill: darkMode ? "#94a3b8" : "#64748b" }
+            style: { fontSize: 12, fill: darkMode ? "#93a285" : "#5f6f53" }
           }}
-          tick={{ fontSize: compact ? 9 : 11, fill: darkMode ? "#94a3b8" : "#64748b" }}
-          stroke={darkMode ? "#475569" : "#cbd5e1"}
+          tick={{ fontSize: compact ? 9 : 11, fill: darkMode ? "#93a285" : "#5f6f53" }}
+          stroke={darkMode ? "#46563b" : "#c8d4b8"}
         />
         <YAxis 
           domain={[yMin, yMax]}
@@ -56,17 +56,17 @@ export default function ForecastChart({
             value: 'Head MSL (m)', 
             angle: -90, 
             position: 'insideLeft',
-            style: { fontSize: 12, fill: darkMode ? "#94a3b8" : "#64748b" }
+            style: { fontSize: 12, fill: darkMode ? "#93a285" : "#5f6f53" }
           }}
-          tick={{ fontSize: compact ? 9 : 11, fill: darkMode ? "#94a3b8" : "#64748b" }}
-          stroke={darkMode ? "#475569" : "#cbd5e1"}
+          tick={{ fontSize: compact ? 9 : 11, fill: darkMode ? "#93a285" : "#5f6f53" }}
+          stroke={darkMode ? "#46563b" : "#c8d4b8"}
         />
         <Tooltip 
           formatter={(value: number) => value.toFixed(2) + " m MSL"}
           labelFormatter={(label) => label}
           contentStyle={{
-            background: darkMode ? "#1e293b" : "#fff",
-            border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+            background: darkMode ? "#1b2715" : "#fff",
+            border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
             borderRadius: "8px",
             fontSize: compact ? "10px" : "12px",
           }}
@@ -81,7 +81,7 @@ export default function ForecastChart({
           type="monotone" 
           dataKey="upper" 
           name="Upper CI (95%)" 
-          stroke="#93c5fd" 
+          stroke={darkMode ? "#7fa35a" : "#a9d672"} 
           strokeWidth={compact ? 1 : 1.5} 
           strokeDasharray="5 5"
           dot={false} 
@@ -90,7 +90,7 @@ export default function ForecastChart({
           type="monotone" 
           dataKey="lower" 
           name="Lower CI (95%)" 
-          stroke="#93c5fd" 
+          stroke={darkMode ? "#7fa35a" : "#a9d672"} 
           strokeWidth={compact ? 1 : 1.5} 
           strokeDasharray="5 5"
           dot={false} 
@@ -99,7 +99,7 @@ export default function ForecastChart({
           type="monotone" 
           dataKey="head" 
           name="Forecast" 
-          stroke="#1d4ed8" 
+          stroke={darkMode ? "#b6f24c" : "#3b7d10"} 
           strokeWidth={compact ? 2 : 3} 
           dot={false} 
         />

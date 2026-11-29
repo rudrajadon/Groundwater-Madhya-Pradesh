@@ -8,7 +8,8 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContai
 import LocationPredictor from "../components/LocationPredictor";
 import ExportModal from "../components/ExportModal";
 import DistrictList from "../components/DistrictList";
-import AppNav from "../components/AppNav";
+import AboutContent from "../components/AboutContent";
+import { useRouter } from "next/router";
 import AgreementModal from "../components/AgreementModal";
 import MobileWellDrawer from "../components/MobileWellDrawer";
 
@@ -37,6 +38,24 @@ export default function Home() {
   const [showAgreement, setShowAgreement] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const router = useRouter();
+
+  // Open the About sheet when arriving from /about (or a ?about=1 link)
+  useEffect(() => {
+    if (router.isReady && router.query.about) {
+      setAboutOpen(true);
+      router.replace("/", undefined, { shallow: true });
+    }
+  }, [router.isReady]);
+
+  // Close the About sheet with Escape
+  useEffect(() => {
+    if (!aboutOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setAboutOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [aboutOpen]);
 
   // Check if user has accepted agreement
   useEffect(() => {
@@ -174,143 +193,85 @@ export default function Home() {
       {/* Agreement Modal */}
       {showAgreement && <AgreementModal onAccept={handleAcceptAgreement} />}
       
+      {/* App bar: brand, primary tabs (Wells / Stress Map / About) and actions */}
+      <header className={`app-bar ${darkMode ? "dark" : ""}`}>
+        <div className="app-bar-brand">
+          <img
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/iiti.png`}
+            alt="IIT Indore"
+            className="app-bar-logo"
+          />
+          <div className="app-bar-titles">
+            <h1 className="app-bar-title">
+              <span className="title-full">MPGW Monitor</span>
+              <span className="title-short" style={{ display: 'none' }}>MPGW</span>
+            </h1>
+            <p className="app-bar-subtitle">
+              <span className="live-dot" aria-hidden="true" />Madhya Pradesh groundwater forecasts
+            </p>
+          </div>
+        </div>
+
+        <nav className="app-bar-tabs" aria-label="Views">
+          <button
+            type="button"
+            className={`app-tab ${mapView === "wells" && !aboutOpen ? "active" : ""}`}
+            onClick={() => { setMapView("wells"); setAboutOpen(false); }}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="3" /><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /></svg>
+            <span>Wells</span>
+          </button>
+          <button
+            type="button"
+            className={`app-tab ${mapView === "stress" && !aboutOpen ? "active" : ""}`}
+            onClick={() => { setMapView("stress"); setAboutOpen(false); }}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z" /><path d="m2 16 10 5 10-5" /><path d="m2 12 10 5 10-5" /></svg>
+            <span><span className="tab-label-long">Stress Map</span><span className="tab-label-short">Stress</span></span>
+          </button>
+          <button
+            type="button"
+            className={`app-tab ${aboutOpen ? "active" : ""}`}
+            onClick={() => setAboutOpen(!aboutOpen)}
+            aria-expanded={aboutOpen}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+            <span>About</span>
+          </button>
+        </nav>
+
+        <div className="app-bar-actions">
+          <button
+            type="button"
+            className={`app-chip location-toggle ${locationPickerMode ? "on" : ""}`}
+            onClick={() => setLocationPickerMode(!locationPickerMode)}
+            aria-pressed={locationPickerMode}
+            title="Click anywhere on the map to forecast that spot"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="8" /></svg>
+            {locationPickerMode ? "Click the map" : "Custom location"}
+          </button>
+          <button
+            type="button"
+            className="app-icon-btn"
+            onClick={toggleDarkMode}
+            aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            title={darkMode ? "Light mode" : "Dark mode"}
+          >
+            {darkMode ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+            )}
+          </button>
+        </div>
+      </header>
+
       {/* Map Section */}
       <div className="map-container">
         
-        {/* Header Bar */}
-        <div className="header-bar" style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 1000,
-          background: darkMode 
-            ? "linear-gradient(to bottom, rgba(18,27,14,0.98), rgba(18,27,14,0.95))"
-            : "rgba(247,251,239,0.92)",
-          backdropFilter: "blur(10px)",
-          borderBottom: darkMode ? "1px solid #2e3c25" : "1px solid #dde6cf",
-          padding: "16px 24px",
-        }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              {/* IIT Indore Logo */}
-              <img 
-                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/iiti.png`}
-                alt="IIT Indore" 
-                style={{ 
-                  height: "40px", 
-                  width: "auto",
-                  objectFit: "contain"
-                }}
-              />
-              
-              <div>
-                <h1 className="header-title" style={{ margin: 0, fontSize: 20, fontWeight: 700, letterSpacing: "-0.02em", color: darkMode ? "#f7fbef" : "#121b0e" }}>
-                  <span className="title-full">MPGW Monitor</span>
-                  <span className="title-short" style={{ display: 'none' }}>MPGW</span>
-                </h1>
-                <p className="header-subtitle" style={{ margin: "3px 0 0 0", fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: darkMode ? "#93a285" : "#5f6f53", display: "flex", alignItems: "center", gap: 6 }}>
-                  <span className="live-dot" aria-hidden="true" />Real-time forecasting & analysis
-                </p>
-              </div>
-            </div>
-
-            <div className="header-controls" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <AppNav darkMode={darkMode} onToggleDarkMode={toggleDarkMode} variant="compact" className="header-nav" />
-              
-              {/* Custom Location Toggle */}
-              <div className="location-toggle" style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                padding: "10px 14px",
-                background: darkMode ? "#1b2715" : "#fff",
-                borderRadius: "8px",
-                border: darkMode ? "1px solid #2e3c25" : "1px solid #dde6cf",
-              }}>
-                <input
-                  type="checkbox"
-                  id="locationPicker"
-                  checked={locationPickerMode}
-                  onChange={(e) => setLocationPickerMode(e.target.checked)}
-                  style={{
-                    cursor: "pointer",
-                    width: "18px",
-                    height: "18px",
-                    accentColor: "#3b7d10",
-                  }}
-                />
-                <label
-                  htmlFor="locationPicker"
-                  style={{
-                    fontSize: "13px",
-                    fontWeight: 500,
-                    color: darkMode ? "#c8d4b8" : "#46563b",
-                    cursor: "pointer",
-                    userSelect: "none",
-                  }}
-                >
-                  📍 Custom Location
-                </label>
-              </div>
-
-              {/* Map View Toggle */}
-              <div className="view-toggle" style={{
-                display: "flex",
-                gap: "6px",
-                background: darkMode ? "#1b2715" : "#eef4e2",
-                borderRadius: "10px",
-                padding: "4px",
-              }}>
-                <button
-                  onClick={() => setMapView("wells")}
-                  style={{
-                    padding: "8px 20px",
-                    background: mapView === "wells" 
-                      ? (darkMode ? "#b6f24c" : "#121b0e")
-                      : "transparent",
-                    color: mapView === "wells" 
-                      ? (darkMode ? "#121b0e" : "#b6f24c")
-                      : (darkMode ? "#93a285" : "#5f6f53"),
-                    border: "none",
-                    borderRadius: "8px",
-                    fontSize: "13px",
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    boxShadow: mapView === "wells" ? "0 2px 6px rgba(18,27,14,0.18)" : "none",
-                    transition: "all 0.2s",
-                  }}
-                >
-                  Wells
-                </button>
-                <button
-                  onClick={() => setMapView("stress")}
-                  style={{
-                    padding: "8px 20px",
-                    background: mapView === "stress" 
-                      ? (darkMode ? "#b6f24c" : "#121b0e")
-                      : "transparent",
-                    color: mapView === "stress" 
-                      ? (darkMode ? "#121b0e" : "#b6f24c")
-                      : (darkMode ? "#93a285" : "#5f6f53"),
-                    border: "none",
-                    borderRadius: "8px",
-                    fontSize: "13px",
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    boxShadow: mapView === "stress" ? "0 2px 6px rgba(18,27,14,0.18)" : "none",
-                    transition: "all 0.2s",
-                  }}
-                >
-                  Stress Map
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-        
         {/* Map */}
-        <div style={{ height: "100%", paddingTop: "80px" }}>
+        <div className="map-area" style={{ height: "100%" }}>
           {mapView === "wells" ? (
             <GroundwaterMap 
               onWellSelect={handleWellSelect} 
@@ -340,6 +301,31 @@ export default function Home() {
         />
       )}
       
+      {/* About sheet: slides over the map so About never leaves the app */}
+      <div
+        className={`about-backdrop ${aboutOpen ? "open" : ""}`}
+        onClick={() => setAboutOpen(false)}
+        aria-hidden="true"
+      />
+      <section
+        className={`about-sheet ${aboutOpen ? "open" : ""} ${darkMode ? "dark" : ""}`}
+        aria-label="About this project"
+        aria-hidden={!aboutOpen}
+      >
+        <div className="about-sheet-head">
+          <div>
+            <span className="eyebrow" style={{ color: darkMode ? "#b6f24c" : undefined }}>About</span>
+            <div className="about-sheet-title">MP Groundwater Monitor</div>
+          </div>
+          <button type="button" className="app-icon-btn" onClick={() => setAboutOpen(false)} aria-label="Close About">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div className="about-sheet-body">
+          <AboutContent darkMode={darkMode} />
+        </div>
+      </section>
+
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`} style={{ 
         width: "480px",
@@ -367,9 +353,6 @@ export default function Home() {
           </svg>
         </button>
         
-        {/* Site navigation (desktop) */}
-        <AppNav darkMode={darkMode} onToggleDarkMode={toggleDarkMode} className="sidebar-nav" />
-
         {/* District Selector - Always visible */}
         {!pointForecast && (
           <div>

@@ -8,7 +8,7 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContai
 import LocationPredictor from "../components/LocationPredictor";
 import ExportModal from "../components/ExportModal";
 import DistrictList from "../components/DistrictList";
-import SettingsMenu from "../components/SettingsMenu";
+import AppNav from "../components/AppNav";
 import AgreementModal from "../components/AgreementModal";
 import MobileWellDrawer from "../components/MobileWellDrawer";
 
@@ -37,7 +37,6 @@ export default function Home() {
   const [showAgreement, setShowAgreement] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
 
   // Check if user has accepted agreement
   useEffect(() => {
@@ -175,14 +174,6 @@ export default function Home() {
       {/* Agreement Modal */}
       {showAgreement && <AgreementModal onAccept={handleAcceptAgreement} />}
       
-      {/* Settings Menu */}
-      <SettingsMenu 
-        darkMode={darkMode} 
-        onToggleDarkMode={toggleDarkMode}
-        isOpen={settingsOpen}
-        onToggle={setSettingsOpen}
-      />
-      
       {/* Map Section */}
       <div className="map-container">
         
@@ -225,39 +216,7 @@ export default function Home() {
             </div>
 
             <div className="header-controls" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              {/* Settings Button - Right corner on mobile */}
-              <button
-                onClick={() => {
-                  setSettingsOpen(!settingsOpen);
-                }}
-                className="header-settings-btn"
-                aria-label="Settings"
-                style={{
-                  display: 'none',
-                  padding: '10px',
-                  background: darkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.9)',
-                  border: darkMode ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(0, 0, 0, 0.1)',
-                  borderRadius: '8px',
-                  cursor: 'pointer',
-                  color: darkMode ? '#dde6cf' : '#46563b',
-                  minWidth: '44px',
-                  minHeight: '44px',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  transition: 'all 0.2s',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = darkMode ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 1)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = darkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.9)';
-                }}
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-              </button>
+              <AppNav darkMode={darkMode} onToggleDarkMode={toggleDarkMode} variant="compact" className="header-nav" />
               
               {/* Custom Location Toggle */}
               <div className="location-toggle" style={{
@@ -408,17 +367,21 @@ export default function Home() {
           </svg>
         </button>
         
+        {/* Site navigation (desktop) */}
+        <AppNav darkMode={darkMode} onToggleDarkMode={toggleDarkMode} className="sidebar-nav" />
+
         {/* District Selector - Always visible */}
         {!pointForecast && (
           <div>
+            <span className="eyebrow" style={{ color: darkMode ? "#b6f24c" : undefined }}>Explore</span>
             <h3 style={{ 
               margin: "0 0 16px 0", 
-              fontSize: 15, 
-              fontWeight: 600, 
+              fontSize: 20, 
+              fontWeight: 700, 
               color: darkMode ? "#f7fbef" : "#121b0e",
-              letterSpacing: "-0.01em" 
+              letterSpacing: "-0.02em" 
             }}>
-              Select District
+              Select a district
             </h3>
             <DistrictList 
               onDistrictClick={handleDistrictClick}
@@ -714,23 +677,32 @@ export default function Home() {
 
             {/* Trend Status Card */}
             <div style={{ 
-              background: pointForecast.trend_label === "Critical" ? "#fef2f2"
-                : pointForecast.trend_label === "Watch" ? "#fffbeb"
-                : pointForecast.trend_label === "Stable" ? "#f0fdf4" : "#f7fbef",
+              background: darkMode
+                ? (pointForecast.trend_label === "Critical" ? "rgba(220,38,38,0.12)"
+                  : pointForecast.trend_label === "Watch" ? "rgba(217,119,6,0.12)"
+                  : pointForecast.trend_label === "Stable" ? "rgba(22,163,74,0.12)" : "#1b2715")
+                : (pointForecast.trend_label === "Critical" ? "#fef2f2"
+                  : pointForecast.trend_label === "Watch" ? "#fffbeb"
+                  : pointForecast.trend_label === "Stable" ? "#f0fdf4" : "#f7fbef"),
               padding: "24px", 
               borderRadius: "16px",
-              border: `2px solid ${
-                pointForecast.trend_label === "Critical" ? "#fecaca"
-                : pointForecast.trend_label === "Watch" ? "#fde68a"
-                : pointForecast.trend_label === "Stable" ? "#bbf7d0" : "#dde6cf"
+              border: `${darkMode ? 1 : 2}px solid ${
+                darkMode
+                  ? (pointForecast.trend_label === "Critical" ? "rgba(220,38,38,0.4)"
+                    : pointForecast.trend_label === "Watch" ? "rgba(217,119,6,0.4)"
+                    : pointForecast.trend_label === "Stable" ? "rgba(22,163,74,0.4)" : "#2e3c25")
+                  : (pointForecast.trend_label === "Critical" ? "#fecaca"
+                    : pointForecast.trend_label === "Watch" ? "#fde68a"
+                    : pointForecast.trend_label === "Stable" ? "#bbf7d0" : "#dde6cf")
               }`
             }}>
               <div style={{ 
                 fontSize: 11, 
                 fontWeight: 700, 
                 textTransform: "uppercase", 
-                letterSpacing: "0.08em", 
-                color: "#5f6f53", 
+                letterSpacing: "0.12em", 
+                fontFamily: "var(--font-mono)",
+                color: darkMode ? "#93a285" : "#5f6f53", 
                 marginBottom: 8 
               }}>
                 Status
@@ -746,7 +718,7 @@ export default function Home() {
               }}>
                 {pointForecast.trend_label}
               </div>
-              <p style={{ margin: 0, fontSize: 13, color: "#46563b", lineHeight: "1.6" }}>
+              <p style={{ margin: 0, fontSize: 13, color: darkMode ? "#c8d4b8" : "#46563b", lineHeight: "1.6" }}>
                 {pointForecast.recommendation}
               </p>
             </div>
@@ -898,19 +870,18 @@ export default function Home() {
         )}
 
         {!pointForecast && !loading && !currentDistrict && (
-          <div style={{
-            padding: "40px 20px",
-            textAlign: "center",
-            color: darkMode ? "#5f6f53" : "#93a285",
-            fontSize: 14,
-            lineHeight: "1.6"
-          }}>
-            <div style={{ fontWeight: 500, color: darkMode ? "#93a285" : "#5f6f53", marginBottom: 6 }}>
-              Select a district or well
+          <div className={`empty-guide ${darkMode ? "dark" : ""}`}>
+            <div className="empty-guide-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2.7S5.5 10 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 10 12 2.7 12 2.7z" />
+              </svg>
             </div>
-            <div style={{ fontSize: 13 }}>
-              Click on the map to view groundwater forecasts
-            </div>
+            <div className="empty-guide-title">Start exploring</div>
+            <ol className="empty-guide-steps">
+              <li><span>01</span>Pick a district above, or click one on the map</li>
+              <li><span>02</span>Choose a well to see its history and 12-month forecast</li>
+              <li><span>03</span>Switch to Stress Map to compare district risk</li>
+            </ol>
           </div>
         )}
       </aside>

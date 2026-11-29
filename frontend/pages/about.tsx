@@ -21,7 +21,7 @@ export default function About() {
   return (
     <div style={{ 
       minHeight: "100vh", 
-      background: darkMode ? "#0f172a" : "#f8fafc",
+      background: darkMode ? "#121b0e" : "#f7fbef",
     }}>
       <SettingsMenu 
         darkMode={darkMode} 
@@ -38,10 +38,10 @@ export default function About() {
         right: 0,
         zIndex: 1000,
         background: darkMode 
-          ? "linear-gradient(to bottom, rgba(15,23,42,0.98), rgba(15,23,42,0.95))"
-          : "linear-gradient(to bottom, rgba(255,255,255,0.98), rgba(255,255,255,0.95))",
+          ? "linear-gradient(to bottom, rgba(18,27,14,0.98), rgba(18,27,14,0.95))"
+          : "rgba(247,251,239,0.92)",
         backdropFilter: "blur(10px)",
-        borderBottom: darkMode ? "1px solid #334155" : "1px solid #e2e8f0",
+        borderBottom: darkMode ? "1px solid #2e3c25" : "1px solid #dde6cf",
         padding: "16px 24px",
       }}>
         <div style={{
@@ -62,11 +62,11 @@ export default function About() {
             />
             
             <div>
-              <h1 className="header-title" style={{ margin: 0, fontSize: 20, fontWeight: 700, color: darkMode ? "#f8fafc" : "#0f172a" }}>
+              <h1 className="header-title" style={{ margin: 0, fontSize: 20, fontWeight: 700, color: darkMode ? "#f7fbef" : "#121b0e" }}>
                 <span className="title-full">MP Groundwater Monitor</span>
                 <span className="title-short" style={{ display: 'none' }}>MP Groundwater</span>
               </h1>
-              <p className="header-subtitle" style={{ margin: "2px 0 0 0", fontSize: 13, color: darkMode ? "#94a3b8" : "#64748b" }}>
+              <p className="header-subtitle" style={{ margin: "2px 0 0 0", fontSize: 13, color: darkMode ? "#93a285" : "#5f6f53" }}>
                 About this project
               </p>
             </div>
@@ -87,7 +87,7 @@ export default function About() {
                 border: darkMode ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(0, 0, 0, 0.1)',
                 borderRadius: '8px',
                 cursor: 'pointer',
-                color: darkMode ? '#e2e8f0' : '#475569',
+                color: darkMode ? '#dde6cf' : '#46563b',
                 minWidth: '44px',
                 minHeight: '44px',
                 alignItems: 'center',
@@ -123,7 +123,7 @@ export default function About() {
           <h2 className="about-hero-title" style={{
             fontSize: "48px",
             fontWeight: 800,
-            color: darkMode ? "#f8fafc" : "#0f172a",
+            color: darkMode ? "#f7fbef" : "#121b0e",
             marginBottom: "16px",
             letterSpacing: "-0.03em",
           }}>
@@ -131,7 +131,7 @@ export default function About() {
           </h2>
           <p className="about-hero-subtitle" style={{
             fontSize: "20px",
-            color: darkMode ? "#94a3b8" : "#64748b",
+            color: darkMode ? "#93a285" : "#5f6f53",
             maxWidth: "700px",
             margin: "0 auto",
             lineHeight: "1.6",
@@ -142,23 +142,23 @@ export default function About() {
 
         {/* Overview */}
         <div className="about-card" style={{
-          background: darkMode ? "#1e293b" : "white",
+          background: darkMode ? "#1b2715" : "white",
           borderRadius: "16px",
           padding: "48px",
           marginBottom: "32px",
-          border: darkMode ? "1px solid #334155" : "1px solid #e2e8f0",
+          border: darkMode ? "1px solid #2e3c25" : "1px solid #dde6cf",
         }}>
           <h3 className="about-section-title" style={{
             fontSize: "28px",
             fontWeight: 700,
-            color: darkMode ? "#f8fafc" : "#0f172a",
+            color: darkMode ? "#f7fbef" : "#121b0e",
             marginBottom: "20px",
           }}>
             About the System
           </h3>
           <p style={{
             fontSize: "16px",
-            color: darkMode ? "#cbd5e1" : "#475569",
+            color: darkMode ? "#c8d4b8" : "#46563b",
             lineHeight: "1.8",
             marginBottom: "16px",
           }}>
@@ -166,7 +166,7 @@ export default function About() {
           </p>
           <p style={{
             fontSize: "16px",
-            color: darkMode ? "#cbd5e1" : "#475569",
+            color: darkMode ? "#c8d4b8" : "#46563b",
             lineHeight: "1.8",
           }}>
             The platform serves water resource managers, policy makers, researchers, and agricultural planners by offering district-level stress analysis, historical trend visualization, and spatial prediction capabilities for evidence-based groundwater management.
@@ -190,17 +190,17 @@ export default function About() {
               key={idx}
               className="about-stat-card"
               style={{
-                background: darkMode ? "#1e293b" : "white",
+                background: darkMode ? "#1b2715" : "white",
                 padding: "32px",
                 borderRadius: "12px",
                 textAlign: "center",
-                border: darkMode ? "1px solid #334155" : "1px solid #e2e8f0",
+                border: darkMode ? "1px solid #2e3c25" : "1px solid #dde6cf",
               }}
             >
               <div className="about-stat-value" style={{
                 fontSize: "36px",
                 fontWeight: 800,
-                color: "#667eea",
+                color: "#3b7d10",
                 marginBottom: "8px",
               }}>
                 {stat.value}
@@ -208,7 +208,7 @@ export default function About() {
               <div className="about-stat-label" style={{
                 fontSize: "13px",
                 fontWeight: 600,
-                color: darkMode ? "#94a3b8" : "#64748b",
+                color: darkMode ? "#93a285" : "#5f6f53",
                 textTransform: "uppercase",
                 letterSpacing: "0.05em",
               }}>
@@ -228,15 +228,15 @@ export default function About() {
           
           {/* Features */}
           <div style={{
-            background: darkMode ? "#1e293b" : "white",
+            background: darkMode ? "#1b2715" : "white",
             borderRadius: "16px",
             padding: "40px",
-            border: darkMode ? "1px solid #334155" : "1px solid #e2e8f0",
+            border: darkMode ? "1px solid #2e3c25" : "1px solid #dde6cf",
           }}>
             <h3 style={{
               fontSize: "24px",
               fontWeight: 700,
-              color: darkMode ? "#f8fafc" : "#0f172a",
+              color: darkMode ? "#f7fbef" : "#121b0e",
               marginBottom: "24px",
             }}>
               Key Features
@@ -261,7 +261,7 @@ export default function About() {
                   key={idx}
                   style={{
                     fontSize: "15px",
-                    color: darkMode ? "#cbd5e1" : "#475569",
+                    color: darkMode ? "#c8d4b8" : "#46563b",
                     lineHeight: "1.6",
                     paddingLeft: "24px",
                     position: "relative",
@@ -270,7 +270,7 @@ export default function About() {
                   <span style={{
                     position: "absolute",
                     left: "0",
-                    color: "#667eea",
+                    color: "#3b7d10",
                     fontWeight: "bold",
                   }}>
                     ✓
@@ -283,15 +283,15 @@ export default function About() {
 
           {/* How it Works */}
           <div style={{
-            background: darkMode ? "#1e293b" : "white",
+            background: darkMode ? "#1b2715" : "white",
             borderRadius: "16px",
             padding: "40px",
-            border: darkMode ? "1px solid #334155" : "1px solid #e2e8f0",
+            border: darkMode ? "1px solid #2e3c25" : "1px solid #dde6cf",
           }}>
             <h3 style={{
               fontSize: "24px",
               fontWeight: 700,
-              color: darkMode ? "#f8fafc" : "#0f172a",
+              color: darkMode ? "#f7fbef" : "#121b0e",
               marginBottom: "24px",
             }}>
               How It Works
@@ -308,7 +308,7 @@ export default function About() {
                     width: "32px",
                     height: "32px",
                     borderRadius: "50%",
-                    background: "#667eea",
+                    background: "#3b7d10",
                     color: "white",
                     display: "flex",
                     alignItems: "center",
@@ -323,14 +323,14 @@ export default function About() {
                     <div style={{
                       fontSize: "16px",
                       fontWeight: "600",
-                      color: darkMode ? "#f8fafc" : "#0f172a",
+                      color: darkMode ? "#f7fbef" : "#121b0e",
                       marginBottom: "4px",
                     }}>
                       {step.title}
                     </div>
                     <div style={{
                       fontSize: "14px",
-                      color: darkMode ? "#94a3b8" : "#64748b",
+                      color: darkMode ? "#93a285" : "#5f6f53",
                       lineHeight: "1.6",
                     }}>
                       {step.desc}
@@ -344,16 +344,16 @@ export default function About() {
 
         {/* Technology */}
         <div style={{
-          background: darkMode ? "#1e293b" : "white",
+          background: darkMode ? "#1b2715" : "white",
           borderRadius: "16px",
           padding: "40px",
           marginBottom: "32px",
-          border: darkMode ? "1px solid #334155" : "1px solid #e2e8f0",
+          border: darkMode ? "1px solid #2e3c25" : "1px solid #dde6cf",
         }}>
           <h3 className="about-section-title" style={{
             fontSize: "24px",
             fontWeight: 700,
-            color: darkMode ? "#f8fafc" : "#0f172a",
+            color: darkMode ? "#f7fbef" : "#121b0e",
             marginBottom: "32px",
           }}>
             Technology Stack
@@ -368,7 +368,7 @@ export default function About() {
                 <h4 style={{
                   fontSize: "14px",
                   fontWeight: 700,
-                  color: "#667eea",
+                  color: "#3b7d10",
                   marginBottom: "16px",
                   textTransform: "uppercase",
                   letterSpacing: "0.05em",
@@ -380,7 +380,7 @@ export default function About() {
                   padding: 0,
                   margin: 0,
                   fontSize: "15px",
-                  color: darkMode ? "#cbd5e1" : "#64748b",
+                  color: darkMode ? "#c8d4b8" : "#5f6f53",
                   lineHeight: "2",
                 }}>
                   {stack.items.map((item, i) => (
@@ -394,23 +394,23 @@ export default function About() {
 
         {/* ML Model */}
         <div style={{
-          background: darkMode ? "#1e293b" : "white",
+          background: darkMode ? "#1b2715" : "white",
           borderRadius: "16px",
           padding: "40px",
           marginBottom: "32px",
-          border: darkMode ? "1px solid #334155" : "1px solid #e2e8f0",
+          border: darkMode ? "1px solid #2e3c25" : "1px solid #dde6cf",
         }}>
           <h3 style={{
             fontSize: "24px",
             fontWeight: 700,
-            color: darkMode ? "#f8fafc" : "#0f172a",
+            color: darkMode ? "#f7fbef" : "#121b0e",
             marginBottom: "20px",
           }}>
             Machine Learning Model
           </h3>
           <p style={{
             fontSize: "16px",
-            color: darkMode ? "#cbd5e1" : "#475569",
+            color: darkMode ? "#c8d4b8" : "#46563b",
             lineHeight: "1.8",
             marginBottom: "32px",
           }}>
@@ -442,21 +442,21 @@ export default function About() {
             </div>
             <div style={{
               padding: "24px",
-              background: darkMode ? "rgba(37, 99, 235, 0.1)" : "#eff6ff",
+              background: darkMode ? "rgba(59, 125, 16, 0.1)" : "#f0f8e0",
               borderRadius: "12px",
-              border: darkMode ? "1px solid rgba(37, 99, 235, 0.2)" : "1px solid #bfdbfe",
+              border: darkMode ? "1px solid rgba(59, 125, 16, 0.2)" : "1px solid #d4ecb0",
             }}>
               <h4 style={{
                 fontSize: "18px",
                 fontWeight: 600,
-                color: darkMode ? "#93c5fd" : "#1e40af",
+                color: darkMode ? "#a9d672" : "#1f4209",
                 marginBottom: "12px",
               }}>
                 Temporal Component (LSTM)
               </h4>
               <p style={{
                 fontSize: "14px",
-                color: darkMode ? "#93c5fd" : "#1e3a8a",
+                color: darkMode ? "#a9d672" : "#1f4209",
                 lineHeight: "1.7",
                 margin: 0,
               }}>
@@ -468,7 +468,7 @@ export default function About() {
 
         {/* Developer */}
         <div style={{
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          background: "linear-gradient(135deg, #1f4209 0%, #2d6110 55%, #3b7d10 100%)",
           borderRadius: "16px",
           padding: "48px",
           marginBottom: "32px",
@@ -597,7 +597,7 @@ export default function About() {
         <div style={{
           textAlign: "center",
           padding: "32px 0",
-          color: darkMode ? "#64748b" : "#94a3b8",
+          color: darkMode ? "#5f6f53" : "#93a285",
           fontSize: "14px",
         }}>
           MP Groundwater Monitor © {new Date().getFullYear()} • Open source for educational purposes

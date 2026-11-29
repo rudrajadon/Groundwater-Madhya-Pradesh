@@ -57,7 +57,7 @@ export default function SettingsMenu({ darkMode, onToggleDarkMode, isOpen: exter
           gap: '8px',
           fontSize: '14px',
           fontWeight: 600,
-          color: darkMode ? '#e2e8f0' : '#475569',
+          color: darkMode ? '#dde6cf' : '#46563b',
           transition: 'all 0.2s',
           backdropFilter: 'blur(10px)',
           zIndex: 1001,
@@ -101,7 +101,7 @@ export default function SettingsMenu({ darkMode, onToggleDarkMode, isOpen: exter
             top: '60px',
             right: '20px',
             width: '200px',
-            background: darkMode ? '#1e293b' : 'white',
+            background: darkMode ? '#1b2715' : 'white',
             borderRadius: '8px',
             boxShadow: darkMode
               ? '0 8px 24px rgba(0, 0, 0, 0.5)'
@@ -149,7 +149,7 @@ export default function SettingsMenu({ darkMode, onToggleDarkMode, isOpen: exter
               cursor: 'pointer',
               fontSize: '14px',
               fontWeight: 500,
-              color: darkMode ? '#e2e8f0' : '#334155',
+              color: darkMode ? '#dde6cf' : '#2e3c25',
               transition: 'all 0.2s',
               textDecoration: 'none',
             }}
@@ -182,7 +182,7 @@ export default function SettingsMenu({ darkMode, onToggleDarkMode, isOpen: exter
               cursor: 'pointer',
               fontSize: '14px',
               fontWeight: 500,
-              color: darkMode ? '#e2e8f0' : '#334155',
+              color: darkMode ? '#dde6cf' : '#2e3c25',
               transition: 'all 0.2s',
             }}
             onMouseEnter={(e) => {
@@ -200,7 +200,7 @@ export default function SettingsMenu({ darkMode, onToggleDarkMode, isOpen: exter
                 width: '38px',
                 height: '20px',
                 borderRadius: '10px',
-                background: darkMode ? '#667eea' : '#cbd5e1',
+                background: darkMode ? '#3b7d10' : '#c8d4b8',
                 position: 'relative',
                 transition: 'all 0.3s',
               }}
@@ -234,7 +234,7 @@ export default function SettingsMenu({ darkMode, onToggleDarkMode, isOpen: exter
               cursor: 'pointer',
               fontSize: '14px',
               fontWeight: 500,
-              color: darkMode ? '#e2e8f0' : '#334155',
+              color: darkMode ? '#dde6cf' : '#2e3c25',
               transition: 'all 0.2s',
               textDecoration: 'none',
             }}

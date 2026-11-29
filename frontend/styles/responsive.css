@@ -287,7 +287,19 @@
   padding: 32px;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(18, 27, 14, 0.04), 0 8px 24px rgba(18, 27, 14, 0.05);
   backdrop-filter: blur(10px);
+}
+
+.back-button:hover {
+  background: var(--lime);
+  border-color: var(--lime) !important;
+  color: var(--ink) !important;
+}
+
+.well-header h1 {
+  letter-spacing: -0.03em;
 }
 
 /* Tablet Styles for Well Detail */
@@ -531,7 +543,7 @@
   .map-legend .legend-content > div:first-child {
     margin-bottom: 5px !important;
     padding-bottom: 5px !important;
-    border-bottom: 1px solid #e5e7eb !important;
+    border-bottom: 1px solid #dde6cf !important;
     gap: 5px !important;
   }
 
@@ -587,7 +599,7 @@
   .map-legend .legend-content > div:last-child > div > span {
     font-size: 10px !important;
     line-height: 1.3 !important;
-    color: #374151 !important;
+    color: #2e3c25 !important;
   }
 
   /* Hide percentages */
@@ -604,7 +616,7 @@
   .map-legend .legend-content > div:last-child > div[style*="border"] {
     margin-top: 4px !important;
     padding-top: 4px !important;
-    border-top: 1px solid #e5e7eb !important;
+    border-top: 1px solid #dde6cf !important;
   }
 }
 

@@ -32,7 +32,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
         {/* Header */}
         <div style={{
           padding: '32px 40px',
-          borderBottom: '1px solid #e2e8f0',
+          borderBottom: '1px solid #dde6cf',
           display: 'flex',
           alignItems: 'center',
           gap: '20px',
@@ -49,7 +49,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
             <h2 style={{
               fontSize: '28px',
               fontWeight: 800,
-              color: '#0f172a',
+              color: '#121b0e',
               margin: '0 0 8px 0',
               letterSpacing: '-0.02em',
             }}>
@@ -57,7 +57,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
             </h2>
             <p style={{
               fontSize: '15px',
-              color: '#64748b',
+              color: '#5f6f53',
               margin: 0,
             }}>
               Terms of Use & System Information
@@ -77,14 +77,14 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
             <h3 style={{
               fontSize: '20px',
               fontWeight: 700,
-              color: '#0f172a',
+              color: '#121b0e',
               marginBottom: '16px',
             }}>
               Acknowledgement
             </h3>
             <p style={{
               fontSize: '15px',
-              color: '#475569',
+              color: '#46563b',
               lineHeight: '1.8',
               marginBottom: '12px',
             }}>
@@ -92,7 +92,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
             </p>
             <p style={{
               fontSize: '15px',
-              color: '#475569',
+              color: '#46563b',
               lineHeight: '1.8',
             }}>
               The groundwater monitoring data is sourced from the <strong>Central Ground Water Board (CGWB)</strong> and State Ground Water Departments of Madhya Pradesh.
@@ -104,33 +104,33 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
             <h3 style={{
               fontSize: '20px',
               fontWeight: 700,
-              color: '#0f172a',
+              color: '#121b0e',
               marginBottom: '16px',
             }}>
               Machine Learning Model
             </h3>
             <div style={{
-              background: '#f8fafc',
+              background: '#f7fbef',
               padding: '20px',
               borderRadius: '12px',
               marginBottom: '16px',
-              border: '1px solid #e2e8f0',
+              border: '1px solid #dde6cf',
             }}>
               <div style={{ marginBottom: '12px' }}>
-                <strong style={{ color: '#0f172a', fontSize: '15px' }}>Architecture:</strong>
-                <span style={{ color: '#475569', fontSize: '15px', marginLeft: '8px' }}>
+                <strong style={{ color: '#121b0e', fontSize: '15px' }}>Architecture:</strong>
+                <span style={{ color: '#46563b', fontSize: '15px', marginLeft: '8px' }}>
                   Hybrid Position-aware Graph Neural Network (PGNN) + Long Short-Term Memory (LSTM)
                 </span>
               </div>
               <div style={{ marginBottom: '12px' }}>
-                <strong style={{ color: '#0f172a', fontSize: '15px' }}>Framework:</strong>
-                <span style={{ color: '#475569', fontSize: '15px', marginLeft: '8px' }}>
+                <strong style={{ color: '#121b0e', fontSize: '15px' }}>Framework:</strong>
+                <span style={{ color: '#46563b', fontSize: '15px', marginLeft: '8px' }}>
                   PyTorch with Graph Neural Networks
                 </span>
               </div>
               <div>
-                <strong style={{ color: '#0f172a', fontSize: '15px' }}>Training Data:</strong>
-                <span style={{ color: '#475569', fontSize: '15px', marginLeft: '8px' }}>
+                <strong style={{ color: '#121b0e', fontSize: '15px' }}>Training Data:</strong>
+                <span style={{ color: '#46563b', fontSize: '15px', marginLeft: '8px' }}>
                   Multi-year historical groundwater level measurements from 1,000+ monitoring wells
                 </span>
               </div>
@@ -143,7 +143,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
             <h3 style={{
               fontSize: '20px',
               fontWeight: 700,
-              color: '#0f172a',
+              color: '#121b0e',
               marginBottom: '16px',
             }}>
               Data Inputs & Outputs
@@ -153,7 +153,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
                 <h4 style={{
                   fontSize: '16px',
                   fontWeight: 600,
-                  color: '#0f172a',
+                  color: '#121b0e',
                   marginBottom: '12px',
                 }}>
                   Input Features
@@ -163,7 +163,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
                   padding: 0,
                   margin: 0,
                   fontSize: '14px',
-                  color: '#475569',
+                  color: '#46563b',
                   lineHeight: '2',
                 }}>
                   <li>• Historical water levels (monthly)</li>
@@ -178,7 +178,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
                 <h4 style={{
                   fontSize: '16px',
                   fontWeight: 600,
-                  color: '#0f172a',
+                  color: '#121b0e',
                   marginBottom: '12px',
                 }}>
                   Output Predictions
@@ -188,7 +188,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
                   padding: 0,
                   margin: 0,
                   fontSize: '14px',
-                  color: '#475569',
+                  color: '#46563b',
                   lineHeight: '2',
                 }}>
                   <li>• 12-month groundwater level forecast</li>
@@ -207,7 +207,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
             <h3 style={{
               fontSize: '20px',
               fontWeight: 700,
-              color: '#0f172a',
+              color: '#121b0e',
               marginBottom: '16px',
             }}>
               System Limitations
@@ -240,7 +240,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
             <h3 style={{
               fontSize: '20px',
               fontWeight: 700,
-              color: '#0f172a',
+              color: '#121b0e',
               marginBottom: '16px',
             }}>
               Important Disclaimer
@@ -266,8 +266,8 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
         {/* Footer */}
         <div style={{
           padding: '24px 40px',
-          borderTop: '1px solid #e2e8f0',
-          background: '#f8fafc',
+          borderTop: '1px solid #dde6cf',
+          background: '#f7fbef',
           borderBottomLeftRadius: '16px',
           borderBottomRightRadius: '16px',
         }}>
@@ -287,12 +287,12 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
                 width: '20px',
                 height: '20px',
                 cursor: 'pointer',
-                accentColor: '#667eea',
+                accentColor: '#3b7d10',
               }}
             />
             <span style={{
               fontSize: '15px',
-              color: '#0f172a',
+              color: '#121b0e',
               fontWeight: 500,
             }}>
               I have read and understood the system information, model limitations, and disclaimer
@@ -304,26 +304,26 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
             style={{
               width: '100%',
               padding: '14px 24px',
-              background: agreed ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : '#cbd5e1',
-              color: 'white',
+              background: agreed ? '#121b0e' : '#c8d4b8',
+              color: agreed ? '#b6f24c' : 'white',
               border: 'none',
               borderRadius: '10px',
               fontSize: '16px',
               fontWeight: 700,
               cursor: agreed ? 'pointer' : 'not-allowed',
               transition: 'all 0.2s',
-              boxShadow: agreed ? '0 4px 12px rgba(102, 126, 234, 0.4)' : 'none',
+              boxShadow: agreed ? '0 4px 12px rgba(18, 27, 14, 0.25)' : 'none',
             }}
             onMouseEnter={(e) => {
               if (agreed) {
                 e.currentTarget.style.transform = 'translateY(-2px)';
-                e.currentTarget.style.boxShadow = '0 6px 16px rgba(102, 126, 234, 0.5)';
+                e.currentTarget.style.boxShadow = '0 6px 16px rgba(18, 27, 14, 0.3)';
               }
             }}
             onMouseLeave={(e) => {
               if (agreed) {
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(102, 126, 234, 0.4)';
+                e.currentTarget.style.boxShadow = '0 4px 12px rgba(18, 27, 14, 0.25)';
               }
             }}
           >
@@ -345,17 +345,17 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
         }
         
         div::-webkit-scrollbar-track {
-          background: #e2e8f0;
+          background: #dde6cf;
           border-radius: 10px;
         }
         
         div::-webkit-scrollbar-thumb {
-          background: #94a3b8;
+          background: #93a285;
           border-radius: 10px;
         }
         
         div::-webkit-scrollbar-thumb:hover {
-          background: #64748b;
+          background: #5f6f53;
         }
       `}</style>
     </div>

@@ -1,9 +1,140 @@
+/* Theme tokens shared with rudrajadon.in */
+:root {
+  --paper: #f7fbef;
+  --paper-2: #eef4e2;
+  --line: #dde6cf;
+  --lime: #b6f24c;
+  --ink: #121b0e;
+  --green: #3b7d10;
+  --deep-green: #1f4209;
+  --muted: #5f6f53;
+  --font-sans: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Semantic aliases used by the well detail page */
+  --bg-secondary: #ffffff;
+  --bg-tertiary: var(--paper-2);
+  --border-color: var(--line);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --accent-primary: var(--green);
+  --accent-secondary: var(--green);
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+}
+
 html,
 body {
   padding: 0;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* Thin, theme-coloured scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c8d4b8 transparent;
+}
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #c8d4b8; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+/* Pulsing "live" dot used in headers */
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 0 rgba(182, 242, 76, 0.7);
+  animation: live-pulse 2s ease-out infinite;
+  flex-shrink: 0;
+}
+@keyframes live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(182, 242, 76, 0.7); }
+  70% { box-shadow: 0 0 0 7px rgba(182, 242, 76, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(182, 242, 76, 0); }
+}
+
+/* Charts: mono tick labels like the portfolio */
+.recharts-cartesian-axis-tick text,
+.recharts-legend-item-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+.recharts-default-tooltip {
+  border-radius: 10px !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 8px 24px rgba(18, 27, 14, 0.12);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* Leaflet controls, popups and attribution in the portfolio style */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #e9f0dc;
+}
+.leaflet-bar {
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(18, 27, 14, 0.1) !important;
+}
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  color: var(--ink) !important;
+  background: #fff;
+  border-bottom-color: var(--line) !important;
+}
+.leaflet-bar a:hover {
+  background: var(--lime) !important;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 14px !important;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(18, 27, 14, 0.16) !important;
+}
+.leaflet-popup-tip {
+  box-shadow: none !important;
+  border: 1px solid var(--line);
+}
+.leaflet-tooltip {
+  border-radius: 8px !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 6px 18px rgba(18, 27, 14, 0.12) !important;
+  font-family: var(--font-sans);
+}
+.leaflet-control-attribution {
+  font-family: var(--font-mono);
+  font-size: 10px !important;
+  background: rgba(247, 251, 239, 0.85) !important;
+  border-top-left-radius: 8px;
+}
+.leaflet-control-attribution a {
+  color: var(--green) !important;
 }
 
 a {
@@ -29,12 +160,12 @@ a {
 /* District boundary labels */
 .district-label {
   background: rgba(255, 255, 255, 0.9) !important;
-  border: 1px solid #9ca3af !important;
-  border-radius: 4px !important;
+  border: 1px solid #c8d4b8 !important;
+  border-radius: 6px !important;
   padding: 4px 8px !important;
   font-size: 12px !important;
   font-weight: 600 !important;
-  color: #374151 !important;
+  color: #2e3c25 !important;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
 }
 

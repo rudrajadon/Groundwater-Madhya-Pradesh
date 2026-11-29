@@ -48,9 +48,9 @@ export default function RainfallChart({ rainfall, data, darkMode = false, compac
   // Calculate average for reference line
   const avgRainfall = chartData.reduce((sum, d) => sum + d.rainfall, 0) / chartData.length;
 
-  const textColor = darkMode ? '#d1d5db' : '#374151';
-  const gridColor = darkMode ? '#374151' : '#e5e7eb';
-  const barColor = darkMode ? '#3b82f6' : '#2563eb';
+  const textColor = darkMode ? '#c8d4b8' : '#2e3c25';
+  const gridColor = darkMode ? '#2e3c25' : '#dde6cf';
+  const barColor = darkMode ? '#6aa5d8' : '#4f8fc0';
 
   return (
     <div className={`${compact ? 'p-0' : 'p-6'} rounded-lg ${darkMode ? 'bg-gray-800' : compact ? '' : 'bg-white'} ${compact ? '' : 'shadow-sm'}`}>
@@ -80,7 +80,7 @@ export default function RainfallChart({ rainfall, data, darkMode = false, compac
           />
           <Tooltip 
             contentStyle={{ 
-              backgroundColor: darkMode ? '#1f2937' : '#ffffff',
+              backgroundColor: darkMode ? '#1b2715' : '#ffffff',
               border: `1px solid ${gridColor}`,
               borderRadius: '6px',
               color: textColor,

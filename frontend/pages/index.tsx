@@ -168,7 +168,7 @@ export default function Home() {
   }));
 
   return (
-    <div className="app-container" style={{ background: darkMode ? "#0f172a" : "#f8fafc" }}>
+    <div className="app-container" style={{ background: darkMode ? "#121b0e" : "#f7fbef" }}>
       {/* Sidebar Backdrop for Mobile */}
       {sidebarOpen && <div className="sidebar-backdrop visible" onClick={() => setSidebarOpen(false)} />}
       
@@ -194,10 +194,10 @@ export default function Home() {
           right: 0,
           zIndex: 1000,
           background: darkMode 
-            ? "linear-gradient(to bottom, rgba(15,23,42,0.98), rgba(15,23,42,0.95))"
-            : "linear-gradient(to bottom, rgba(255,255,255,0.98), rgba(255,255,255,0.95))",
+            ? "linear-gradient(to bottom, rgba(18,27,14,0.98), rgba(18,27,14,0.95))"
+            : "rgba(247,251,239,0.92)",
           backdropFilter: "blur(10px)",
-          borderBottom: darkMode ? "1px solid #334155" : "1px solid #e2e8f0",
+          borderBottom: darkMode ? "1px solid #2e3c25" : "1px solid #dde6cf",
           padding: "16px 24px",
         }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -214,12 +214,12 @@ export default function Home() {
               />
               
               <div>
-                <h1 className="header-title" style={{ margin: 0, fontSize: 20, fontWeight: 700, color: darkMode ? "#f8fafc" : "#0f172a" }}>
+                <h1 className="header-title" style={{ margin: 0, fontSize: 20, fontWeight: 700, letterSpacing: "-0.02em", color: darkMode ? "#f7fbef" : "#121b0e" }}>
                   <span className="title-full">MPGW Monitor</span>
                   <span className="title-short" style={{ display: 'none' }}>MPGW</span>
                 </h1>
-                <p className="header-subtitle" style={{ margin: "2px 0 0 0", fontSize: 13, color: darkMode ? "#94a3b8" : "#64748b" }}>
-                  Real-time forecasting & analysis
+                <p className="header-subtitle" style={{ margin: "3px 0 0 0", fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.06em", textTransform: "uppercase", color: darkMode ? "#93a285" : "#5f6f53", display: "flex", alignItems: "center", gap: 6 }}>
+                  <span className="live-dot" aria-hidden="true" />Real-time forecasting & analysis
                 </p>
               </div>
             </div>
@@ -239,7 +239,7 @@ export default function Home() {
                   border: darkMode ? '1px solid rgba(255, 255, 255, 0.2)' : '1px solid rgba(0, 0, 0, 0.1)',
                   borderRadius: '8px',
                   cursor: 'pointer',
-                  color: darkMode ? '#e2e8f0' : '#475569',
+                  color: darkMode ? '#dde6cf' : '#46563b',
                   minWidth: '44px',
                   minHeight: '44px',
                   alignItems: 'center',
@@ -265,9 +265,9 @@ export default function Home() {
                 alignItems: "center",
                 gap: "8px",
                 padding: "10px 14px",
-                background: darkMode ? "#1e293b" : "#fff",
+                background: darkMode ? "#1b2715" : "#fff",
                 borderRadius: "8px",
-                border: darkMode ? "1px solid #334155" : "1px solid #e2e8f0",
+                border: darkMode ? "1px solid #2e3c25" : "1px solid #dde6cf",
               }}>
                 <input
                   type="checkbox"
@@ -278,7 +278,7 @@ export default function Home() {
                     cursor: "pointer",
                     width: "18px",
                     height: "18px",
-                    accentColor: "#3b82f6",
+                    accentColor: "#3b7d10",
                   }}
                 />
                 <label
@@ -286,7 +286,7 @@ export default function Home() {
                   style={{
                     fontSize: "13px",
                     fontWeight: 500,
-                    color: darkMode ? "#cbd5e1" : "#475569",
+                    color: darkMode ? "#c8d4b8" : "#46563b",
                     cursor: "pointer",
                     userSelect: "none",
                   }}
@@ -299,7 +299,7 @@ export default function Home() {
               <div className="view-toggle" style={{
                 display: "flex",
                 gap: "6px",
-                background: darkMode ? "#1e293b" : "#f1f5f9",
+                background: darkMode ? "#1b2715" : "#eef4e2",
                 borderRadius: "10px",
                 padding: "4px",
               }}>
@@ -308,17 +308,17 @@ export default function Home() {
                   style={{
                     padding: "8px 20px",
                     background: mapView === "wells" 
-                      ? (darkMode ? "#334155" : "#fff")
+                      ? (darkMode ? "#b6f24c" : "#121b0e")
                       : "transparent",
                     color: mapView === "wells" 
-                      ? (darkMode ? "#f8fafc" : "#0f172a")
-                      : (darkMode ? "#94a3b8" : "#64748b"),
+                      ? (darkMode ? "#121b0e" : "#b6f24c")
+                      : (darkMode ? "#93a285" : "#5f6f53"),
                     border: "none",
                     borderRadius: "8px",
                     fontSize: "13px",
                     fontWeight: 600,
                     cursor: "pointer",
-                    boxShadow: mapView === "wells" ? "0 2px 4px rgba(0,0,0,0.15)" : "none",
+                    boxShadow: mapView === "wells" ? "0 2px 6px rgba(18,27,14,0.18)" : "none",
                     transition: "all 0.2s",
                   }}
                 >
@@ -329,17 +329,17 @@ export default function Home() {
                   style={{
                     padding: "8px 20px",
                     background: mapView === "stress" 
-                      ? (darkMode ? "#334155" : "#fff")
+                      ? (darkMode ? "#b6f24c" : "#121b0e")
                       : "transparent",
                     color: mapView === "stress" 
-                      ? (darkMode ? "#f8fafc" : "#0f172a")
-                      : (darkMode ? "#94a3b8" : "#64748b"),
+                      ? (darkMode ? "#121b0e" : "#b6f24c")
+                      : (darkMode ? "#93a285" : "#5f6f53"),
                     border: "none",
                     borderRadius: "8px",
                     fontSize: "13px",
                     fontWeight: 600,
                     cursor: "pointer",
-                    boxShadow: mapView === "stress" ? "0 2px 4px rgba(0,0,0,0.15)" : "none",
+                    boxShadow: mapView === "stress" ? "0 2px 6px rgba(18,27,14,0.18)" : "none",
                     transition: "all 0.2s",
                   }}
                 >
@@ -386,8 +386,8 @@ export default function Home() {
         width: "480px",
         padding: "32px 28px", 
         overflowY: "auto", 
-        background: darkMode ? "#1e293b" : "#ffffff",
-        borderLeft: darkMode ? "1px solid #334155" : "1px solid #e2e8f0",
+        background: darkMode ? "#1b2715" : "#ffffff",
+        borderLeft: darkMode ? "1px solid #2e3c25" : "1px solid #dde6cf",
         display: "flex",
         flexDirection: "column",
         gap: "24px",
@@ -398,7 +398,7 @@ export default function Home() {
           className="sidebar-close-btn"
           onClick={() => setSidebarOpen(false)}
           style={{
-            color: darkMode ? "#f8fafc" : "#0f172a",
+            color: darkMode ? "#f7fbef" : "#121b0e",
           }}
           aria-label="Close sidebar"
         >
@@ -415,7 +415,7 @@ export default function Home() {
               margin: "0 0 16px 0", 
               fontSize: 15, 
               fontWeight: 600, 
-              color: darkMode ? "#f8fafc" : "#0f172a",
+              color: darkMode ? "#f7fbef" : "#121b0e",
               letterSpacing: "-0.01em" 
             }}>
               Select District
@@ -446,16 +446,16 @@ export default function Home() {
                 margin: 0, 
                 fontSize: 15, 
                 fontWeight: 600, 
-                color: darkMode ? "#f8fafc" : "#0f172a",
+                color: darkMode ? "#f7fbef" : "#121b0e",
                 letterSpacing: "-0.01em" 
               }}>
                 Wells in {currentDistrict}
               </h3>
               <span style={{ 
                 fontSize: 12, 
-                color: darkMode ? "#94a3b8" : "#64748b", 
+                color: darkMode ? "#93a285" : "#5f6f53", 
                 fontWeight: 600,
-                background: darkMode ? "#334155" : "#f1f5f9",
+                background: darkMode ? "#2e3c25" : "#eef4e2",
                 padding: "4px 10px",
                 borderRadius: "6px"
               }}>
@@ -475,20 +475,20 @@ export default function Home() {
                 const trendColor = 
                   well.trend_label === "Critical" ? "#dc2626" :
                   well.trend_label === "Watch" ? "#d97706" :
-                  well.trend_label === "Stable" ? "#16a34a" : "#94a3b8";
+                  well.trend_label === "Stable" ? "#16a34a" : "#93a285";
                 
                 const geologyColor = 
                   well.geology_type === "Basalt" ? "#3b82f6" :
                   well.geology_type === "Granite" ? "#a855f7" :
-                  well.geology_type === "Vindhyan" ? "#22c55e" : "#94a3b8";
+                  well.geology_type === "Vindhyan" ? "#22c55e" : "#93a285";
 
                 return (
                   <button
                     key={well.well_id}
                     onClick={() => handleWellSelect(well.well_id, well.district)}
                     style={{
-                      background: darkMode ? "#334155" : "#fff",
-                      border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+                      background: darkMode ? "#2e3c25" : "#fff",
+                      border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
                       borderRadius: "10px",
                       padding: "12px 14px",
                       cursor: "pointer",
@@ -497,18 +497,18 @@ export default function Home() {
                       flexShrink: 0,
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = darkMode ? "#64748b" : "#cbd5e1";
+                      e.currentTarget.style.borderColor = darkMode ? "#5f6f53" : "#c8d4b8";
                       e.currentTarget.style.boxShadow = "0 2px 8px rgba(0,0,0,0.15)";
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = darkMode ? "#475569" : "#e2e8f0";
+                      e.currentTarget.style.borderColor = darkMode ? "#46563b" : "#dde6cf";
                       e.currentTarget.style.boxShadow = "none";
                     }}
                   >
                     <div style={{ 
                       fontSize: 14, 
                       fontWeight: 600, 
-                      color: darkMode ? "#f8fafc" : "#0f172a",
+                      color: darkMode ? "#f7fbef" : "#121b0e",
                       marginBottom: 8 
                     }}>
                       {well.well_id}
@@ -561,7 +561,7 @@ export default function Home() {
           <div style={{ 
             padding: "40px 20px", 
             textAlign: "center",
-            color: darkMode ? "#94a3b8" : "#64748b",
+            color: darkMode ? "#93a285" : "#5f6f53",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -570,8 +570,8 @@ export default function Home() {
             <div style={{
               width: "40px",
               height: "40px",
-              border: `3px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
-              borderTopColor: "#3b82f6",
+              border: `3px solid ${darkMode ? "#2e3c25" : "#dde6cf"}`,
+              borderTopColor: "#3b7d10",
               borderRadius: "50%",
               animation: "spin 0.8s linear infinite",
             }} />
@@ -583,7 +583,7 @@ export default function Home() {
           <div style={{ 
             padding: "60px 20px", 
             textAlign: "center",
-            color: darkMode ? "#94a3b8" : "#64748b",
+            color: darkMode ? "#93a285" : "#5f6f53",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -592,8 +592,8 @@ export default function Home() {
             <div style={{
               width: "40px",
               height: "40px",
-              border: `3px solid ${darkMode ? "#334155" : "#e2e8f0"}`,
-              borderTopColor: "#3b82f6",
+              border: `3px solid ${darkMode ? "#2e3c25" : "#dde6cf"}`,
+              borderTopColor: "#3b7d10",
               borderRadius: "50%",
               animation: "spin 0.8s linear infinite",
             }} />
@@ -627,8 +627,8 @@ export default function Home() {
               }}
               style={{
                 padding: "10px 16px",
-                background: darkMode ? "#334155" : "#f1f5f9",
-                color: darkMode ? "#cbd5e1" : "#475569",
+                background: darkMode ? "#2e3c25" : "#eef4e2",
+                color: darkMode ? "#c8d4b8" : "#46563b",
                 border: "none",
                 borderRadius: "8px",
                 fontSize: "13px",
@@ -640,24 +640,24 @@ export default function Home() {
                 width: "fit-content",
                 transition: "all 0.2s",
               }}
-              onMouseEnter={(e) => e.currentTarget.style.background = darkMode ? "#475569" : "#e2e8f0"}
-              onMouseLeave={(e) => e.currentTarget.style.background = darkMode ? "#334155" : "#f1f5f9"}
+              onMouseEnter={(e) => e.currentTarget.style.background = darkMode ? "#46563b" : "#dde6cf"}
+              onMouseLeave={(e) => e.currentTarget.style.background = darkMode ? "#2e3c25" : "#eef4e2"}
             >
               ← Back to Districts
             </button>
 
             {/* Well Info Card */}
             <div style={{ 
-              background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)", 
+              background: "linear-gradient(135deg, #1f4209 0%, #2d6110 55%, #3b7d10 100%)", 
               padding: "24px", 
               borderRadius: "16px",
               color: "white",
-              boxShadow: "0 10px 25px rgba(102, 126, 234, 0.3)",
+              boxShadow: "0 10px 25px rgba(59, 125, 16, 0.3)",
             }}>
-              <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", opacity: 0.9, marginBottom: 8 }}>
+              <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.12em", color: "#b6f24c", marginBottom: 8 }}>
                 Well ID
               </div>
-              <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, lineHeight: "1.3" }}>
+              <h3 style={{ margin: 0, fontFamily: "var(--font-mono)", fontSize: 22, fontWeight: 600, lineHeight: "1.3", letterSpacing: "-0.01em" }}>
                 {pointForecast.well_id.startsWith('POINT_') ? (
                   (() => {
                     const parts = pointForecast.well_id.replace('POINT_', '').split('_');
@@ -690,8 +690,8 @@ export default function Home() {
                 style={{
                   marginTop: "16px",
                   padding: "10px 18px",
-                  background: "rgba(255,255,255,0.95)",
-                  color: "#667eea",
+                  background: "#b6f24c",
+                  color: "#121b0e",
                   border: "none",
                   borderRadius: "10px",
                   fontSize: "13px",
@@ -705,8 +705,8 @@ export default function Home() {
                   transition: "all 0.2s",
                   boxShadow: "0 4px 10px rgba(0,0,0,0.15)",
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.background = "#fff"}
-                onMouseLeave={(e) => e.currentTarget.style.background = "rgba(255,255,255,0.95)"}
+                onMouseEnter={(e) => e.currentTarget.style.background = "#c8f76f"}
+                onMouseLeave={(e) => e.currentTarget.style.background = "#b6f24c"}
               >
                 Export Report
               </button>
@@ -716,13 +716,13 @@ export default function Home() {
             <div style={{ 
               background: pointForecast.trend_label === "Critical" ? "#fef2f2"
                 : pointForecast.trend_label === "Watch" ? "#fffbeb"
-                : pointForecast.trend_label === "Stable" ? "#f0fdf4" : "#f8fafc",
+                : pointForecast.trend_label === "Stable" ? "#f0fdf4" : "#f7fbef",
               padding: "24px", 
               borderRadius: "16px",
               border: `2px solid ${
                 pointForecast.trend_label === "Critical" ? "#fecaca"
                 : pointForecast.trend_label === "Watch" ? "#fde68a"
-                : pointForecast.trend_label === "Stable" ? "#bbf7d0" : "#e2e8f0"
+                : pointForecast.trend_label === "Stable" ? "#bbf7d0" : "#dde6cf"
               }`
             }}>
               <div style={{ 
@@ -730,7 +730,7 @@ export default function Home() {
                 fontWeight: 700, 
                 textTransform: "uppercase", 
                 letterSpacing: "0.08em", 
-                color: "#64748b", 
+                color: "#5f6f53", 
                 marginBottom: 8 
               }}>
                 Status
@@ -740,13 +740,13 @@ export default function Home() {
                 fontWeight: 800,
                 color: pointForecast.trend_label === "Critical" ? "#dc2626"
                   : pointForecast.trend_label === "Watch" ? "#d97706"
-                  : pointForecast.trend_label === "Stable" ? "#16a34a" : "#64748b",
+                  : pointForecast.trend_label === "Stable" ? "#16a34a" : "#5f6f53",
                 marginBottom: 12,
                 letterSpacing: "-0.02em"
               }}>
                 {pointForecast.trend_label}
               </div>
-              <p style={{ margin: 0, fontSize: 13, color: "#475569", lineHeight: "1.6" }}>
+              <p style={{ margin: 0, fontSize: 13, color: "#46563b", lineHeight: "1.6" }}>
                 {pointForecast.recommendation}
               </p>
             </div>
@@ -754,20 +754,20 @@ export default function Home() {
             {/* Historical Chart - First */}
             {history.length > 0 && (
               <div style={{ 
-                background: darkMode ? "#334155" : "#fff", 
+                background: darkMode ? "#2e3c25" : "#fff", 
                 padding: "24px", 
                 borderRadius: "16px",
-                border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+                border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
               }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                  <h4 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: darkMode ? "#f8fafc" : "#0f172a" }}>
+                  <h4 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: darkMode ? "#f7fbef" : "#121b0e" }}>
                     Historical Water Levels
                   </h4>
                   <span style={{ 
                     fontSize: 11, 
-                    color: darkMode ? "#94a3b8" : "#64748b", 
+                    color: darkMode ? "#93a285" : "#5f6f53", 
                     fontWeight: 600,
-                    background: darkMode ? "#1e293b" : "#f1f5f9",
+                    background: darkMode ? "#1b2715" : "#eef4e2",
                     padding: "4px 10px",
                     borderRadius: "6px"
                   }}>
@@ -786,11 +786,11 @@ export default function Home() {
                 </div>
                 <ResponsiveContainer width="100%" height={260}>
                   <LineChart data={historyChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#475569" : "#e2e8f0"} />
+                    <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#46563b" : "#dde6cf"} />
                     <XAxis 
                       dataKey="date" 
-                      tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#64748b" }}
-                      stroke={darkMode ? "#64748b" : "#cbd5e1"}
+                      tick={{ fontSize: 11, fill: darkMode ? "#93a285" : "#5f6f53" }}
+                      stroke={darkMode ? "#5f6f53" : "#c8d4b8"}
                       tickFormatter={(value) => {
                         const date = new Date(value);
                         return `${date.getMonth() + 1}/${date.getFullYear().toString().slice(2)}`;
@@ -799,12 +799,12 @@ export default function Home() {
                         value: 'Date', 
                         position: 'insideBottom', 
                         offset: -5,
-                        style: { fontSize: 12, fill: darkMode ? "#94a3b8" : "#64748b" }
+                        style: { fontSize: 12, fill: darkMode ? "#93a285" : "#5f6f53" }
                       }}
                     />
                     <YAxis 
-                      tick={{ fontSize: 11, fill: darkMode ? "#94a3b8" : "#64748b" }}
-                      stroke={darkMode ? "#64748b" : "#cbd5e1"}
+                      tick={{ fontSize: 11, fill: darkMode ? "#93a285" : "#5f6f53" }}
+                      stroke={darkMode ? "#5f6f53" : "#c8d4b8"}
                       domain={[(dataMin: number) => {
                         const values = historyChartData.map(d => d.head).filter(v => v != null);
                         const min = Math.min(...values);
@@ -824,16 +824,16 @@ export default function Home() {
                         value: 'Head MSL (m)', 
                         angle: -90, 
                         position: 'insideLeft',
-                        style: { fontSize: 12, fill: darkMode ? "#94a3b8" : "#64748b" }
+                        style: { fontSize: 12, fill: darkMode ? "#93a285" : "#5f6f53" }
                       }}
                     />
                     <Tooltip 
                       contentStyle={{
-                        background: darkMode ? "#1e293b" : "#fff",
-                        border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+                        background: darkMode ? "#1b2715" : "#fff",
+                        border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
                         borderRadius: "8px",
                         fontSize: "12px",
-                        color: darkMode ? "#f8fafc" : "#0f172a",
+                        color: darkMode ? "#f7fbef" : "#121b0e",
                       }}
                       labelFormatter={(value) => {
                         const date = new Date(value);
@@ -843,7 +843,7 @@ export default function Home() {
                     <Line 
                       type="monotone" 
                       dataKey="head" 
-                      stroke="#3b82f6" 
+                      stroke={darkMode ? "#b6f24c" : "#3b7d10"} 
                       strokeWidth={2.5}
                       dot={false}
                       name="Head (MSL)" 
@@ -855,12 +855,12 @@ export default function Home() {
 
             {/* Forecast Chart - Second (moved up) */}
             <div style={{ 
-              background: darkMode ? "#334155" : "#fff", 
+              background: darkMode ? "#2e3c25" : "#fff", 
               padding: "24px", 
               borderRadius: "16px",
-              border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+              border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
             }}>
-              <h4 style={{ margin: "0 0 16px 0", fontSize: 15, fontWeight: 600, color: darkMode ? "#f8fafc" : "#0f172a" }}>
+              <h4 style={{ margin: "0 0 16px 0", fontSize: 15, fontWeight: 600, color: darkMode ? "#f7fbef" : "#121b0e" }}>
                 12-Month Forecast
               </h4>
               <ForecastChart data={pointForecast.forecast} />
@@ -869,10 +869,10 @@ export default function Home() {
             {/* Rainfall Chart - Third (moved down) */}
             {rainfall.length > 0 && (
               <div style={{ 
-                background: darkMode ? "#334155" : "#fff", 
+                background: darkMode ? "#2e3c25" : "#fff", 
                 padding: "24px", 
                 borderRadius: "16px",
-                border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+                border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
               }}>
                 <RainfallChart data={rainfall} darkMode={darkMode} />
               </div>
@@ -881,10 +881,10 @@ export default function Home() {
             {/* CMIP6 Predicted Rainfall Forecast */}
             {rainfallForecast && rainfallForecast.forecast.length > 0 && (
               <div style={{
-                background: darkMode ? "#334155" : "#fff",
+                background: darkMode ? "#2e3c25" : "#fff",
                 padding: "24px",
                 borderRadius: "16px",
-                border: darkMode ? "1px solid #475569" : "1px solid #e2e8f0",
+                border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
               }}>
                 <RainfallForecastChart
                   forecast={rainfallForecast.forecast}
@@ -901,11 +901,11 @@ export default function Home() {
           <div style={{
             padding: "40px 20px",
             textAlign: "center",
-            color: darkMode ? "#64748b" : "#94a3b8",
+            color: darkMode ? "#5f6f53" : "#93a285",
             fontSize: 14,
             lineHeight: "1.6"
           }}>
-            <div style={{ fontWeight: 500, color: darkMode ? "#94a3b8" : "#64748b", marginBottom: 6 }}>
+            <div style={{ fontWeight: 500, color: darkMode ? "#93a285" : "#5f6f53", marginBottom: 6 }}>
               Select a district or well
             </div>
             <div style={{ fontSize: 13 }}>
@@ -955,16 +955,16 @@ export default function Home() {
         }
         
         ::-webkit-scrollbar-track {
-          background: #f1f5f9;
+          background: #eef4e2;
         }
         
         ::-webkit-scrollbar-thumb {
-          background: #cbd5e1;
+          background: #c8d4b8;
           border-radius: 4px;
         }
         
         ::-webkit-scrollbar-thumb:hover {
-          background: #94a3b8;
+          background: #93a285;
         }
       `}</style>
     </div>

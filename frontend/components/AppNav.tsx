@@ -23,11 +23,6 @@ const InfoIcon = () => (
   </svg>
 );
 
-const ArrowIcon = () => (
-  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M7 17 17 7M8 7h9v9" />
-  </svg>
-);
 
 const SunIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -44,7 +39,7 @@ const MoonIcon = () => (
 
 /**
  * Inline navigation that replaces the old floating "Settings" dropdown:
- * Map / About links, a link back to the portfolio, and a light/dark switch.
+ * Map / About links and a light/dark switch.
  */
 export default function AppNav({ darkMode, onToggleDarkMode, variant = "full", className = "" }: AppNavProps) {
   const router = useRouter();
@@ -75,10 +70,6 @@ export default function AppNav({ darkMode, onToggleDarkMode, variant = "full", c
             <InfoIcon />
             <span>About</span>
           </Link>
-          <a href="https://rudrajadon.in/" className="app-nav-link" title="rudrajadon.in">
-            <span>Portfolio</span>
-            <ArrowIcon />
-          </a>
         </div>
       )}
       <button

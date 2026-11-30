@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import Head from "next/head";
 import { useState, useEffect } from "react";
 import { getForecast, getForecastByWellId, getWellHistory, getWellRainfallForecast, ForecastResponse, RainfallForecastResponse, getWells, WellSummary } from "../lib/api";
 import ForecastChart from "../components/ForecastChart";
@@ -15,6 +16,39 @@ import MobileWellDrawer from "../components/MobileWellDrawer";
 
 const GroundwaterMap = dynamic(() => import("../components/Map"), { ssr: false });
 const StressMap = dynamic(() => import("../components/StressMap"), { ssr: false });
+
+const SITE_URL = "https://rudrajadon.in/mpgroundwater/";
+const SEO_TITLE = "MP Groundwater Monitor · Madhya Pradesh groundwater level forecasting";
+const SEO_DESCRIPTION =
+  "Madhya Pradesh groundwater levels on a live map: 1,082+ CGWB observation wells, district stress map and 12-month AI forecasts (PGNN + LSTM). Built at IIT Indore by Rudra Pratap Singh Jadon.";
+const SEO_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "MP Groundwater Monitor",
+  alternateName: ["MPGW Monitor", "Madhya Pradesh Groundwater Forecasting"],
+  url: SITE_URL,
+  description: SEO_DESCRIPTION,
+  applicationCategory: "Science",
+  operatingSystem: "Any (web browser)",
+  isAccessibleForFree: true,
+  inLanguage: "en",
+  image: "https://rudrajadon.in/mpgroundwater/og-image.png",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+  keywords: "Madhya Pradesh groundwater, MP groundwater forecasting, groundwater level forecast, CGWB wells, groundwater stress map, PGNN, LSTM",
+  spatialCoverage: { "@type": "Place", name: "Madhya Pradesh, India" },
+  author: {
+    "@type": "Person",
+    name: "Rudra Pratap Singh Jadon",
+    alternateName: "Rudra Jadon",
+    url: "https://rudrajadon.in/",
+    sameAs: ["https://github.com/rudrajadon", "https://www.linkedin.com/in/rudrajadon18/"],
+  },
+  sourceOrganization: {
+    "@type": "Organization",
+    name: "Water, Climate & Sustainability Lab, IIT Indore",
+    parentOrganization: { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Indore" },
+  },
+};
 
 export default function Home() {
   const [pointForecast, setPointForecast] = useState<ForecastResponse | null>(null);
@@ -187,6 +221,28 @@ export default function Home() {
 
   return (
     <div className="app-container" style={{ background: darkMode ? "#121b0e" : "#f7fbef" }}>
+      <Head>
+        <title>{SEO_TITLE}</title>
+        <meta name="description" content={SEO_DESCRIPTION} />
+        <link rel="canonical" href={SITE_URL} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="MP Groundwater Monitor" />
+        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:title" content={SEO_TITLE} />
+        <meta property="og:description" content={SEO_DESCRIPTION} />
+        <meta property="og:image" content="https://rudrajadon.in/mpgroundwater/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="MP Groundwater Monitor map of observation wells across Madhya Pradesh" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={SEO_TITLE} />
+        <meta name="twitter:description" content={SEO_DESCRIPTION} />
+        <meta name="twitter:image" content="https://rudrajadon.in/mpgroundwater/og-image.png" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SEO_JSON_LD) }}
+        />
+      </Head>
       {/* Sidebar Backdrop for Mobile */}
       {sidebarOpen && <div className="sidebar-backdrop visible" onClick={() => setSidebarOpen(false)} />}
       
@@ -203,7 +259,7 @@ export default function Home() {
           />
           <div className="app-bar-titles">
             <h1 className="app-bar-title">
-              <span className="title-full">MPGW Monitor</span>
+              <span className="title-full">MP Groundwater Monitor</span>
               <span className="title-short" style={{ display: 'none' }}>MPGW</span>
             </h1>
             <p className="app-bar-subtitle">

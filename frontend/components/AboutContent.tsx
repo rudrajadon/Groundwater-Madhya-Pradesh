@@ -380,7 +380,7 @@ export default function AboutContent({ darkMode }: { darkMode: boolean }) {
               marginBottom: "8px",
               letterSpacing: "-0.02em",
             }}>
-              Rudra Pratap Singh Jadon
+              <a href="https://rudrajadon.in/" style={{ color: "inherit", textDecoration: "none" }}>Rudra Pratap Singh Jadon</a>
             </div>
             <div className="about-developer-name" style={{
               fontSize: "18px",

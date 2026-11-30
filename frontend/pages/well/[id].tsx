@@ -1,3 +1,4 @@
+import Head from "next/head";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { getForecastByWellId, getWellHistory, getWells, getWellRainfallForecast, ForecastResponse, RainfallForecastResponse, WellSummary } from "../../lib/api";
@@ -63,6 +64,10 @@ export default function WellDetail() {
 
   return (
     <div className="well-detail-container">
+      <Head>
+        <title>{`Well ${typeof id === "string" ? id : ""} groundwater levels · MP Groundwater Monitor`}</title>
+        <meta name="robots" content="noindex, follow" />
+      </Head>
       <div className="well-header">
         <button 
           onClick={() => router.push("/")} 

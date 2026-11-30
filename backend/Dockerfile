@@ -12,11 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Copy requirements
 COPY backend/requirements.txt .
 
-# Install CPU-only PyTorch first (much smaller than CUDA version)
-RUN pip install --no-cache-dir --timeout=1000 \
-    torch>=2.2.0 --index-url https://download.pytorch.org/whl/cpu
-
-# Then install remaining dependencies
+# Install dependencies (no PyTorch: the model runs in NumPy, see ml/numpy_inference.py)
 RUN pip install --no-cache-dir --timeout=1000 -r requirements.txt
 
 COPY backend/app ./app

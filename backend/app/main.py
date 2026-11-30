@@ -11,7 +11,7 @@ from .routers import forecast, wells, zones, location_predictor, stress_map, exp
 
 
 class LazyForecastModel:
-    """Stands in for ForecastModel and loads it (and PyTorch) on first attribute access."""
+    """Stands in for ForecastModel and loads it on first attribute access."""
 
     def __init__(self, model_dir: str):
         self._model_dir = model_dir
@@ -30,10 +30,8 @@ class LazyForecastModel:
                     if ml_dir not in sys.path:
                         sys.path.insert(0, ml_dir)
                     import gc
-                    import torch
-                    torch.set_grad_enabled(False)
-                    torch.set_num_threads(1)
-                    from inference import ForecastModel
+                    # NumPy port of the PGNN-LSTM: no PyTorch at serve time.
+                    from numpy_inference import ForecastModel
                     self._model = ForecastModel(self._model_dir)
                     gc.collect()
                     print(f"[model] Loaded from {self._model_dir}")
@@ -65,12 +63,12 @@ async def lifespan(app: FastAPI):
         print(f"[startup] WARNING: Database connection failed: {e}")
         print("[startup] Continuing anyway - /health endpoint will still work")
 
-    # PyTorch plus the PGNN-LSTM model need more than Render's free 512 MB, and
-    # most requests are served from forecast_cache in the database. So the
-    # model loads lazily, on the first request that needs it.
+    # The model runs in NumPy (ml/numpy_inference.py) because importing PyTorch
+    # alone does not fit in Render's free 512 MB. It is small (~1 MB) and loads
+    # lazily, on the first request that needs it.
     # Set LOAD_MODEL_AT_STARTUP=1 to load it eagerly on a bigger machine.
     model_dir = os.environ.get("MODEL_ARTIFACT_DIR", "../ml/artifacts")
-    model_meta_path = os.path.join(model_dir, "model_metadata.json")
+    model_meta_path = os.path.join(model_dir, "pgnn_lstm_numpy.npz")
     if os.path.exists(model_meta_path):
         app.state.model = LazyForecastModel(model_dir)
         if os.environ.get("LOAD_MODEL_AT_STARTUP") == "1":

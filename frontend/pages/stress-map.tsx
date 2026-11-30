@@ -12,6 +12,7 @@ export default function StressMapPage() {
     <>
       <Head>
         <title>District Stress Map - Madhya Pradesh Groundwater</title>
+        <meta name="robots" content="noindex, follow" />
         <meta
           name="description"
           content="District-level groundwater stress map showing risk levels across Madhya Pradesh"

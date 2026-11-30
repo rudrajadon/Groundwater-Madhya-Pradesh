@@ -1,3 +1,4 @@
+import Head from "next/head";
 import { useState, useEffect } from 'react';
 
 interface RainfallData {
@@ -29,6 +30,10 @@ export default function RainfallAnalysis() {
 
   return (
     <div style={{ padding: '20px' }}>
+      <Head>
+        <title>Rainfall analysis · MP Groundwater Monitor</title>
+        <meta name="robots" content="noindex, follow" />
+      </Head>
       <h1>Rainfall Analysis</h1>
       <p>Rainfall correlation with groundwater levels</p>
       {/* Add chart or table here */}

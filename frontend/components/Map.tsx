@@ -223,83 +223,29 @@ function ZoomResponsiveMarkers({
             }}
           >
             <Popup>
-              <div style={{ minWidth: "160px", fontFamily: "var(--font-sans)" }}>
-                {/* Well ID */}
-                <div style={{ fontFamily: "var(--font-mono)", fontWeight: 600, fontSize: "14px", color: "#121b0e", marginBottom: "4px" }}>
-                  {w.well_id}
-                </div>
-
-                {/* Block */}
-                {w.block && (
-                  <div style={{ fontSize: "12px", color: "#5f6f53", marginBottom: "8px" }}>
-                    📍 {w.block}
-                  </div>
-                )}
-
-                <hr style={{ border: "none", borderTop: "1px solid #dde6cf", margin: "6px 0" }} />
-
-                {/* Geology */}
-                {w.geology_type && w.geology_type !== "Unknown" && (
-                  <div style={{ fontSize: "12px", marginBottom: "4px" }}>
-                    <span style={{ color: "#5f6f53" }}>🪨 Rock: </span>
-                    <span style={{ fontWeight: 600, color: "#1f4209" }}>{w.geology_type}</span>
-                  </div>
-                )}
-
-                {/* Aquifer */}
-                {w.aquifer_classification && w.aquifer_classification !== "Unknown" && (
-                  <div style={{ fontSize: "12px", marginBottom: "4px" }}>
-                    <span style={{ color: "#5f6f53" }}>💧 Aquifer: </span>
-                    <span style={{ fontWeight: 600, color: "#3b7d10" }}>{w.aquifer_classification}</span>
-                  </div>
-                )}
-
-                {/* Trend */}
-                {w.trend_label && w.trend_label !== "Unknown" && (
-                  <div style={{ fontSize: "12px", marginTop: "6px" }}>
-                    <span style={{ color: "#5f6f53" }}>📊 Trend: </span>
-                    <span style={{
-                      fontWeight: 700,
-                      color: w.trend_label === "Critical" ? "#dc2626"
-                           : w.trend_label === "Watch"    ? "#d97706"
-                           : "#16a34a"
-                    }}>
-                      {w.trend_label}
+              <div className="gw-popup">
+                <div className="gw-popup-head">
+                  <span className="gw-popup-id">{w.well_id}</span>
+                  {w.trend_label && w.trend_label !== "Unknown" && (
+                    <span className={`wd-pill ${w.trend_label.toLowerCase()}`}>
+                      <span className="wd-pill-dot" />{w.trend_label}
                     </span>
+                  )}
+                </div>
+                {(w.block || w.district) && (
+                  <div className="gw-popup-place">
+                    {[w.block, w.district && w.district.charAt(0) + w.district.slice(1).toLowerCase()].filter(Boolean).join(", ")}
                   </div>
                 )}
-
-                {/* Detailed Analysis Button - Mobile Only */}
-                <div
-                  className="mobile-detailed-analysis-btn"
-                  style={{
-                    display: "block",
-                    marginTop: "10px",
-                  }}
-                >
-                  <a
-                    href={`/well/${w.well_id}`}
-                    style={{
-                      display: "block",
-                      padding: "8px 12px",
-                      background: "#121b0e",
-                      color: "#b6f24c",
-                      textDecoration: "none",
-                      borderRadius: "8px",
-                      fontSize: "12px",
-                      fontWeight: 600,
-                      textAlign: "center",
-                      boxShadow: "0 2px 4px rgba(59, 125, 16, 0.3)",
-                    }}
-                  >
-                    📊 Detailed Analysis
-                  </a>
-                </div>
-
-                {/* Click hint - Desktop Only */}
-                <div className="desktop-click-hint" style={{ fontSize: "11px", color: "#93a285", marginTop: "8px", fontStyle: "italic" }}>
-                  Click marker for 12-month forecast
-                </div>
+                <dl className="gw-popup-rows">
+                  {w.geology_type && w.geology_type !== "Unknown" && (
+                    <div><dt>Rock</dt><dd>{w.geology_type}</dd></div>
+                  )}
+                  {w.aquifer_classification && w.aquifer_classification !== "Unknown" && (
+                    <div><dt>Aquifer</dt><dd>{w.aquifer_classification}</dd></div>
+                  )}
+                </dl>
+                <div className="desktop-click-hint gw-popup-hint">Forecast is open in the side panel</div>
               </div>
             </Popup>
           </CircleMarker>
@@ -394,8 +340,8 @@ export default function GroundwaterMap({
         <MapInstanceCapture onMapReady={setMapInstance} />
         <FitStateOnPhone />
         <TileLayer
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          attribution='&copy; OpenStreetMap contributors'
+          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+          attribution='&copy; OpenStreetMap contributors &copy; CARTO'
         />
         
         {/* District Boundaries Layer */}

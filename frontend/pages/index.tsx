@@ -2,10 +2,7 @@ import dynamic from "next/dynamic";
 import Head from "next/head";
 import { useState, useEffect } from "react";
 import { getForecast, getForecastByWellId, getWellHistory, getWellRainfallForecast, ForecastResponse, RainfallForecastResponse, getWells, WellSummary } from "../lib/api";
-import ForecastChart from "../components/ForecastChart";
-import RainfallChart from "../components/RainfallChart";
-import RainfallForecastChart from "../components/RainfallForecastChart";
-import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from "recharts";
+import WellDetail from "../components/WellDetail";
 import LocationPredictor from "../components/LocationPredictor";
 import ExportModal from "../components/ExportModal";
 import DistrictList from "../components/DistrictList";
@@ -212,12 +209,6 @@ export default function Home() {
       .catch(e => console.error('Error loading district wells:', e))
       .finally(() => setLoadingDistrict(false));
   }
-
-  const historyChartData = history.map((r: any) => ({
-    date: r.date,
-    head: r.head_msl_m,
-    depth: r.depth_bgl_m,
-  }));
 
   return (
     <div className="app-container" style={{ background: darkMode ? "#121b0e" : "#f7fbef" }}>
@@ -618,293 +609,29 @@ export default function Home() {
         )}
         
         {pointForecast && !loading && (
-          <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-            {/* Back Button */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <button
+              type="button"
+              className={`back-link ${darkMode ? "dark" : ""}`}
               onClick={() => {
                 setPointForecast(null);
                 setHistory([]);
                 setCurrentWellId(null);
                 setCurrentDistrict(null);
               }}
-              style={{
-                padding: "10px 16px",
-                background: darkMode ? "#2e3c25" : "#eef4e2",
-                color: darkMode ? "#c8d4b8" : "#46563b",
-                border: "none",
-                borderRadius: "8px",
-                fontSize: "13px",
-                fontWeight: 600,
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: "6px",
-                width: "fit-content",
-                transition: "all 0.2s",
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.background = darkMode ? "#46563b" : "#dde6cf"}
-              onMouseLeave={(e) => e.currentTarget.style.background = darkMode ? "#2e3c25" : "#eef4e2"}
             >
-              ← Back to Districts
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+              All districts
             </button>
-
-            {/* Well Info Card */}
-            <div style={{ 
-              background: "linear-gradient(135deg, #1f4209 0%, #2d6110 55%, #3b7d10 100%)", 
-              padding: "24px", 
-              borderRadius: "16px",
-              color: "white",
-              boxShadow: "0 10px 25px rgba(59, 125, 16, 0.3)",
-            }}>
-              <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.12em", color: "#b6f24c", marginBottom: 8 }}>
-                Well ID
-              </div>
-              <h3 style={{ margin: 0, fontFamily: "var(--font-mono)", fontSize: 22, fontWeight: 600, lineHeight: "1.3", letterSpacing: "-0.01em" }}>
-                {pointForecast.well_id.startsWith('POINT_') ? (
-                  (() => {
-                    const parts = pointForecast.well_id.replace('POINT_', '').split('_');
-                    const lat = parseFloat(parts[0]);
-                    const lon = parseFloat(parts[1]);
-                    const latDir = lat >= 0 ? 'N' : 'S';
-                    const lonDir = lon >= 0 ? 'E' : 'W';
-                    return `${Math.abs(lat).toFixed(2)}°${latDir}, ${Math.abs(lon).toFixed(2)}°${lonDir}`;
-                  })()
-                ) : (
-                  pointForecast.well_id
-                )}
-              </h3>
-              {pointForecast.geology_type && (
-                <div style={{ 
-                  marginTop: 12, 
-                  display: "inline-block",
-                  background: "rgba(255,255,255,0.2)",
-                  padding: "6px 12px",
-                  borderRadius: "6px",
-                  fontSize: 12,
-                  fontWeight: 600,
-                }}>
-                  {pointForecast.geology_type}
-                </div>
-              )}
-              
-              <button
-                onClick={() => setShowExportModal(true)}
-                style={{
-                  marginTop: "16px",
-                  padding: "10px 18px",
-                  background: "#b6f24c",
-                  color: "#121b0e",
-                  border: "none",
-                  borderRadius: "10px",
-                  fontSize: "13px",
-                  fontWeight: 700,
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  width: "100%",
-                  justifyContent: "center",
-                  transition: "all 0.2s",
-                  boxShadow: "0 4px 10px rgba(0,0,0,0.15)",
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.background = "#c8f76f"}
-                onMouseLeave={(e) => e.currentTarget.style.background = "#b6f24c"}
-              >
-                Export Report
-              </button>
-            </div>
-
-            {/* Trend Status Card */}
-            <div style={{ 
-              background: darkMode
-                ? (pointForecast.trend_label === "Critical" ? "rgba(220,38,38,0.12)"
-                  : pointForecast.trend_label === "Watch" ? "rgba(217,119,6,0.12)"
-                  : pointForecast.trend_label === "Stable" ? "rgba(22,163,74,0.12)" : "#1b2715")
-                : (pointForecast.trend_label === "Critical" ? "#fef2f2"
-                  : pointForecast.trend_label === "Watch" ? "#fffbeb"
-                  : pointForecast.trend_label === "Stable" ? "#f0fdf4" : "#f7fbef"),
-              padding: "24px", 
-              borderRadius: "16px",
-              border: `${darkMode ? 1 : 2}px solid ${
-                darkMode
-                  ? (pointForecast.trend_label === "Critical" ? "rgba(220,38,38,0.4)"
-                    : pointForecast.trend_label === "Watch" ? "rgba(217,119,6,0.4)"
-                    : pointForecast.trend_label === "Stable" ? "rgba(22,163,74,0.4)" : "#2e3c25")
-                  : (pointForecast.trend_label === "Critical" ? "#fecaca"
-                    : pointForecast.trend_label === "Watch" ? "#fde68a"
-                    : pointForecast.trend_label === "Stable" ? "#bbf7d0" : "#dde6cf")
-              }`
-            }}>
-              <div style={{ 
-                fontSize: 11, 
-                fontWeight: 700, 
-                textTransform: "uppercase", 
-                letterSpacing: "0.12em", 
-                fontFamily: "var(--font-mono)",
-                color: darkMode ? "#93a285" : "#5f6f53", 
-                marginBottom: 8 
-              }}>
-                Status
-              </div>
-              <div style={{ 
-                fontSize: 28, 
-                fontWeight: 800,
-                color: pointForecast.trend_label === "Critical" ? "#dc2626"
-                  : pointForecast.trend_label === "Watch" ? "#d97706"
-                  : pointForecast.trend_label === "Stable" ? "#16a34a" : "#5f6f53",
-                marginBottom: 12,
-                letterSpacing: "-0.02em"
-              }}>
-                {pointForecast.trend_label}
-              </div>
-              <p style={{ margin: 0, fontSize: 13, color: darkMode ? "#c8d4b8" : "#46563b", lineHeight: "1.6" }}>
-                {pointForecast.recommendation}
-              </p>
-            </div>
-
-            {/* Historical Chart - First */}
-            {history.length > 0 && (
-              <div style={{ 
-                background: darkMode ? "#2e3c25" : "#fff", 
-                padding: "24px", 
-                borderRadius: "16px",
-                border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
-              }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-                  <h4 style={{ margin: 0, fontSize: 15, fontWeight: 600, color: darkMode ? "#f7fbef" : "#121b0e" }}>
-                    Historical Water Levels
-                  </h4>
-                  <span style={{ 
-                    fontSize: 11, 
-                    color: darkMode ? "#93a285" : "#5f6f53", 
-                    fontWeight: 600,
-                    background: darkMode ? "#1b2715" : "#eef4e2",
-                    padding: "4px 10px",
-                    borderRadius: "6px"
-                  }}>
-                    {(() => {
-                      const dates = history.map((r: any) => new Date(r.date));
-                      const oldestDate = new Date(Math.min(...dates.map(d => d.getTime())));
-                      const newestDate = new Date(Math.max(...dates.map(d => d.getTime())));
-                      const yearsDiff = (newestDate.getTime() - oldestDate.getTime()) / (1000 * 60 * 60 * 24 * 365.25);
-                      const years = Math.floor(yearsDiff);
-                      
-                      return years >= 1 
-                        ? `${years} year${years > 1 ? 's' : ''}`
-                        : `${history.length} readings`;
-                    })()}
-                  </span>
-                </div>
-                <ResponsiveContainer width="100%" height={260}>
-                  <LineChart data={historyChartData}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#46563b" : "#dde6cf"} />
-                    <XAxis 
-                      dataKey="date" 
-                      tick={{ fontSize: 11, fill: darkMode ? "#93a285" : "#5f6f53" }}
-                      stroke={darkMode ? "#5f6f53" : "#c8d4b8"}
-                      tickFormatter={(value) => {
-                        const date = new Date(value);
-                        return `${date.getMonth() + 1}/${date.getFullYear().toString().slice(2)}`;
-                      }}
-                      label={{ 
-                        value: 'Date', 
-                        position: 'insideBottom', 
-                        offset: -5,
-                        style: { fontSize: 12, fill: darkMode ? "#93a285" : "#5f6f53" }
-                      }}
-                    />
-                    <YAxis 
-                      tick={{ fontSize: 11, fill: darkMode ? "#93a285" : "#5f6f53" }}
-                      stroke={darkMode ? "#5f6f53" : "#c8d4b8"}
-                      domain={[(dataMin: number) => {
-                        const values = historyChartData.map(d => d.head).filter(v => v != null);
-                        const min = Math.min(...values);
-                        const max = Math.max(...values);
-                        const range = max - min;
-                        const padding = Math.max(range * 0.2, 1);
-                        return Math.floor((min - padding) * 10) / 10;
-                      }, (dataMax: number) => {
-                        const values = historyChartData.map(d => d.head).filter(v => v != null);
-                        const min = Math.min(...values);
-                        const max = Math.max(...values);
-                        const range = max - min;
-                        const padding = Math.max(range * 0.2, 1);
-                        return Math.ceil((max + padding) * 10) / 10;
-                      }]}
-                      label={{ 
-                        value: 'Head MSL (m)', 
-                        angle: -90, 
-                        position: 'insideLeft',
-                        style: { fontSize: 12, fill: darkMode ? "#93a285" : "#5f6f53" }
-                      }}
-                    />
-                    <Tooltip 
-                      contentStyle={{
-                        background: darkMode ? "#1b2715" : "#fff",
-                        border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
-                        borderRadius: "8px",
-                        fontSize: "12px",
-                        color: darkMode ? "#f7fbef" : "#121b0e",
-                      }}
-                      labelFormatter={(value) => {
-                        const date = new Date(value);
-                        return date.toLocaleDateString();
-                      }}
-                    />
-                    <Line 
-                      type="monotone" 
-                      dataKey="head" 
-                      stroke={darkMode ? "#b6f24c" : "#3b7d10"} 
-                      strokeWidth={2.5}
-                      dot={false}
-                      name="Head (MSL)" 
-                    />
-                  </LineChart>
-                </ResponsiveContainer>
-              </div>
-            )}
-
-            {/* Forecast Chart - Second (moved up) */}
-            <div style={{ 
-              background: darkMode ? "#2e3c25" : "#fff", 
-              padding: "24px", 
-              borderRadius: "16px",
-              border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
-            }}>
-              <h4 style={{ margin: "0 0 16px 0", fontSize: 15, fontWeight: 600, color: darkMode ? "#f7fbef" : "#121b0e" }}>
-                12-Month Forecast
-              </h4>
-              <ForecastChart data={pointForecast.forecast} />
-            </div>
-
-            {/* Rainfall Chart - Third (moved down) */}
-            {rainfall.length > 0 && (
-              <div style={{ 
-                background: darkMode ? "#2e3c25" : "#fff", 
-                padding: "24px", 
-                borderRadius: "16px",
-                border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
-              }}>
-                <RainfallChart data={rainfall} darkMode={darkMode} />
-              </div>
-            )}
-
-            {/* CMIP6 Predicted Rainfall Forecast */}
-            {rainfallForecast && rainfallForecast.forecast.length > 0 && (
-              <div style={{
-                background: darkMode ? "#2e3c25" : "#fff",
-                padding: "24px",
-                borderRadius: "16px",
-                border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
-              }}>
-                <RainfallForecastChart
-                  forecast={rainfallForecast.forecast}
-                  scenario={rainfallForecast.scenario}
-                  darkMode={darkMode}
-                  note={rainfallForecast.note}
-                />
-              </div>
-            )}
+            <WellDetail
+              pointForecast={pointForecast}
+              history={history}
+              rainfall={rainfall}
+              rainfallForecast={rainfallForecast}
+              darkMode={darkMode}
+              district={currentDistrict}
+              onExport={() => setShowExportModal(true)}
+            />
           </div>
         )}
 

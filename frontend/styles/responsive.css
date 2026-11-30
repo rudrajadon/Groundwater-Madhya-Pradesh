@@ -1181,27 +1181,6 @@
   }
 }
 
-/* Terms modal on phones: tighter insets, logo stacked above the title,
-   checkbox aligned with the first line of its label */
-@media (max-width: 640px) {
-  .agree-overlay { padding: 12px !important; }
-  .agree-card { max-height: calc(100dvh - 24px) !important; }
-  .agree-head {
-    padding: 20px 20px 16px !important;
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 12px !important;
-  }
-  .agree-logo { height: 44px !important; }
-  .agree-title { font-size: 22px !important; margin-bottom: 4px !important; }
-  .agree-head p { font-size: 13px !important; }
-  .agree-body { padding: 20px !important; }
-  .agree-foot { padding: 16px 20px 20px !important; }
-  .agree-check { align-items: flex-start !important; gap: 10px !important; margin-bottom: 16px !important; }
-  .agree-check input { margin-top: 2px !important; }
-  .agree-check span { font-size: 14px !important; line-height: 1.4; }
-}
-
 /* ---------- Stress map on phones ---------- */
 .stress-legend-m,
 .stress-sheet-m { display: none; }

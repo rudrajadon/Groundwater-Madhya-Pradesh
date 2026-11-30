@@ -56,58 +56,43 @@ export default function RainfallForecastChart({ forecast, scenario, darkMode = f
   return (
     <div>
       {/* Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
+      <header className="wd-card-head">
         <div>
-          <h3 style={{ margin: 0, color: "var(--text-primary)", fontSize: 16, fontWeight: 600 }}>
-            Predicted Rainfall — Next 12 Months
-          </h3>
-          <p style={{ margin: "4px 0 0", fontSize: 12, color: "var(--text-secondary)" }}>
-            {scenario}
-          </p>
+          <h4>Predicted rainfall · next 12 months</h4>
+          <span className="wd-sub">CMIP6 {scenario}</span>
         </div>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
-          <div style={{ fontSize: 20, fontWeight: 700, color: darkMode ? "#60a5fa" : "#1d4ed8" }}>
-            {Math.round(totalMm)} mm
-          </div>
-          <div style={{ fontSize: 11, color: "var(--text-secondary)" }}>annual total</div>
-        </div>
-      </div>
+        <span className="wd-figure">{Math.round(totalMm)}<small> mm total</small></span>
+      </header>
 
       {/* Chart */}
-      <ResponsiveContainer width="100%" height={220}>
+      <ResponsiveContainer width="100%" height={200}>
         <BarChart data={data} margin={{ top: 4, right: 10, left: 0, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+          <CartesianGrid strokeDasharray="2 4" stroke={gridColor} vertical={false} />
           <XAxis
             dataKey="label"
-            stroke={textColor}
-            tick={{ fill: textColor, fontSize: 11 }}
-            tickFormatter={(v: string) => v.split(" ")[0]}
+            stroke={darkMode ? "#5f6f53" : "#c8d4b8"}
+            tickLine={false}
+            tick={{ fill: darkMode ? "#93a285" : "#5f6f53", fontSize: 10 }}
+            tickFormatter={(v: string) => v.split(" ")[0].slice(0, 1)}
             minTickGap={4}
           />
           <YAxis
-            stroke={textColor}
-            tick={{ fill: textColor, fontSize: 11 }}
-            tickFormatter={(v) => `${v}`}
-            label={{
-              value: "mm",
-              angle: -90,
-              position: "insideLeft",
-              offset: 10,
-              style: { fill: textColor, fontSize: 11 },
-            }}
+            axisLine={false}
+            tickLine={false}
+            tick={{ fill: darkMode ? "#93a285" : "#5f6f53", fontSize: 10 }}
             width={40}
           />
           <Tooltip
             contentStyle={{
               backgroundColor: bgColor,
               border: `1px solid ${borderColor}`,
-              borderRadius: 6,
-              color: textColor,
+              borderRadius: 10,
+              color: darkMode ? "#f7fbef" : "#121b0e",
               fontSize: 12,
             }}
             formatter={(value: number) => [`${value.toFixed(1)} mm`, "Rainfall"]}
           />
-          <Bar dataKey="mm" name="Rainfall (mm)" radius={[3, 3, 0, 0]}>
+          <Bar dataKey="mm" name="Rainfall (mm)" radius={[4, 4, 0, 0]} maxBarSize={22}>
             {data.map((entry, i) => (
               <Cell key={i} fill={barColor(entry.mm, darkMode)} />
             ))}
@@ -116,15 +101,15 @@ export default function RainfallForecastChart({ forecast, scenario, darkMode = f
       </ResponsiveContainer>
 
       {/* Legend */}
-      <div style={{ display: "flex", gap: 16, marginTop: 10, flexWrap: "wrap", fontSize: 11, color: "var(--text-secondary)" }}>
+      <div className="chart-key">
         {[
           { color: darkMode ? "#1d4ed8" : "#1e40af", label: "≥ 300 mm (heavy)" },
           { color: darkMode ? "#3b82f6" : "#2563eb", label: "100–300 mm (moderate)" },
           { color: darkMode ? "#93c5fd" : "#60a5fa", label: "20–100 mm (light)" },
           { color: darkMode ? "#46563b" : "#c8d4b8", label: "< 20 mm (dry)" },
         ].map((item) => (
-          <span key={item.label} style={{ display: "flex", alignItems: "center", gap: 4 }}>
-            <span style={{ display: "inline-block", width: 10, height: 10, borderRadius: 2, background: item.color }} />
+          <span key={item.label}>
+            <i className="key-band" style={{ background: item.color }} />
             {item.label}
           </span>
         ))}

@@ -1,4 +1,4 @@
-import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, Legend, ResponsiveContainer } from "recharts";
+import { ComposedChart, Area, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from "recharts";
 import { ForecastPoint } from "../lib/api";
 
 export default function ForecastChart({ 
@@ -32,79 +32,54 @@ export default function ForecastChart({
   const yMin = Math.floor((minValue - padding) * 10) / 10;
   const yMax = Math.ceil((maxValue + padding) * 10) / 10;
 
+  const tickFill = darkMode ? "#93a285" : "#5f6f53";
+  const axisColor = darkMode ? "#5f6f53" : "#c8d4b8";
+  const line = darkMode ? "#b6f24c" : "#3b7d10";
+  const band = darkMode ? "#7fa35a" : "#a9d672";
+
   return (
-    <ResponsiveContainer width="100%" height={compact ? 200 : 340}>
-      <LineChart data={chartData} margin={{ top: 5, right: compact ? 10 : 20, bottom: compact ? 10 : 20, left: compact ? 5 : 10 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? "#46563b" : "#dde6cf"} />
-        <XAxis 
-          dataKey="month" 
-          label={compact ? undefined : { 
-            value: 'Months Ahead', 
-            position: 'insideBottom', 
-            offset: -8,
-            style: { fontSize: 12, fill: darkMode ? "#93a285" : "#5f6f53" }
-          }}
-          tick={{ fontSize: compact ? 9 : 11, fill: darkMode ? "#93a285" : "#5f6f53" }}
-          stroke={darkMode ? "#46563b" : "#c8d4b8"}
-        />
-        <YAxis 
-          width={compact ? 44 : 60}
-          domain={[yMin, yMax]}
-          scale="linear"
-          type="number"
-          tickFormatter={(value) => value.toFixed(1)}
-          label={compact ? undefined : { 
-            value: 'Head MSL (m)', 
-            angle: -90, 
-            position: 'insideLeft',
-            style: { fontSize: 12, fill: darkMode ? "#93a285" : "#5f6f53" }
-          }}
-          tick={{ fontSize: compact ? 9 : 11, fill: darkMode ? "#93a285" : "#5f6f53" }}
-          stroke={darkMode ? "#46563b" : "#c8d4b8"}
-        />
-        <Tooltip 
-          formatter={(value: number) => value.toFixed(2) + " m MSL"}
-          labelFormatter={(label) => label}
-          contentStyle={{
-            background: darkMode ? "#1b2715" : "#fff",
-            border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
-            borderRadius: "8px",
-            fontSize: compact ? "10px" : "12px",
-          }}
-        />
-        {!compact && (
-          <Legend 
-            wrapperStyle={{ fontSize: "12px", paddingTop: "15px" }}
-            iconType="line"
+    <div>
+      <ResponsiveContainer width="100%" height={compact ? 200 : 250}>
+        <ComposedChart data={chartData.map((d) => ({ ...d, range: [d.lower, d.upper] }))} margin={{ top: 6, right: 6, bottom: 0, left: -6 }}>
+          <defs>
+            <linearGradient id="fcBand" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={band} stopOpacity={0.45} />
+              <stop offset="100%" stopColor={band} stopOpacity={0.18} />
+            </linearGradient>
+          </defs>
+          <CartesianGrid strokeDasharray="2 4" stroke={darkMode ? "#2e3c25" : "#e6eddb"} vertical={false} />
+          <XAxis dataKey="month" tickLine={false} tick={{ fontSize: 10, fill: tickFill }} stroke={axisColor} interval={compact ? 1 : 0} />
+          <YAxis
+            width={48}
+            domain={[yMin, yMax]}
+            type="number"
+            axisLine={false}
+            tickLine={false}
+            tickFormatter={(value) => value.toFixed(1)}
+            tick={{ fontSize: 10, fill: tickFill }}
           />
-        )}
-        <Line 
-          type="monotone" 
-          dataKey="upper" 
-          name="Upper CI (95%)" 
-          stroke={darkMode ? "#7fa35a" : "#a9d672"} 
-          strokeWidth={compact ? 1 : 1.5} 
-          strokeDasharray="5 5"
-          dot={false} 
-        />
-        <Line 
-          type="monotone" 
-          dataKey="lower" 
-          name="Lower CI (95%)" 
-          stroke={darkMode ? "#7fa35a" : "#a9d672"} 
-          strokeWidth={compact ? 1 : 1.5} 
-          strokeDasharray="5 5"
-          dot={false} 
-        />
-        <Line 
-          type="monotone" 
-          dataKey="head" 
-          name="Forecast" 
-          stroke={darkMode ? "#b6f24c" : "#3b7d10"} 
-          strokeWidth={compact ? 2 : 3} 
-          dot={false} 
-        />
-      </LineChart>
-    </ResponsiveContainer>
+          <Tooltip
+            formatter={(value: any, name: string) =>
+              Array.isArray(value)
+                ? [`${value[0].toFixed(2)} – ${value[1].toFixed(2)} m`, "95% interval"]
+                : [`${Number(value).toFixed(2)} m MSL`, name]
+            }
+            contentStyle={{
+              background: darkMode ? "#1b2715" : "#fff",
+              border: `1px solid ${darkMode ? "#2e3c25" : "#dde6cf"}`,
+              borderRadius: 10,
+              fontSize: 12,
+              color: darkMode ? "#f7fbef" : "#121b0e",
+            }}
+          />
+          <Area type="monotone" dataKey="range" stroke="none" fill="url(#fcBand)" name="95% interval" isAnimationActive={false} />
+          <Line type="monotone" dataKey="head" name="Forecast" stroke={line} strokeWidth={2.4} dot={false} activeDot={{ r: 4 }} />
+        </ComposedChart>
+      </ResponsiveContainer>
+      <div className="chart-key">
+        <span><i className="key-line" style={{ background: line }} />Forecast head</span>
+        <span><i className="key-band" style={{ background: band }} />95% confidence band</span>
+      </div>
+    </div>
   );
 }

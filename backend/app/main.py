@@ -108,7 +108,7 @@ app.include_router(exports.router)
 app.include_router(districts.router)
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health():
     model = getattr(app.state, "model", None)
     return {

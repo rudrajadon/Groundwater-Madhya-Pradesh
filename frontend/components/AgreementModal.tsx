@@ -8,7 +8,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
   const [agreed, setAgreed] = useState(false);
 
   return (
-    <div style={{
+    <div className="agree-overlay" style={{
       position: 'fixed',
       inset: 0,
       background: 'rgba(0, 0, 0, 0.7)',
@@ -19,7 +19,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
       padding: '20px',
       backdropFilter: 'blur(4px)',
     }}>
-      <div style={{
+      <div className="agree-card" style={{
         background: 'white',
         borderRadius: '16px',
         maxWidth: '900px',
@@ -30,7 +30,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
         boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
       }}>
         {/* Header */}
-        <div style={{
+        <div className="agree-head" style={{
           padding: '32px 40px',
           borderBottom: '1px solid #dde6cf',
           display: 'flex',
@@ -40,13 +40,14 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
           <img 
             src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/iiti.png`}
             alt="IIT Indore" 
+            className="agree-logo"
             style={{ 
               height: '64px',
               width: 'auto',
             }}
           />
           <div style={{ flex: 1 }}>
-            <h2 style={{
+            <h2 className="agree-title" style={{
               fontSize: '28px',
               fontWeight: 800,
               color: '#121b0e',
@@ -66,7 +67,7 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
         </div>
 
         {/* Content */}
-        <div style={{
+        <div className="agree-body" style={{
           padding: '32px 40px',
           overflowY: 'auto',
           flex: 1,
@@ -264,14 +265,14 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
         </div>
 
         {/* Footer */}
-        <div style={{
+        <div className="agree-foot" style={{
           padding: '24px 40px',
           borderTop: '1px solid #dde6cf',
           background: '#f7fbef',
           borderBottomLeftRadius: '16px',
           borderBottomRightRadius: '16px',
         }}>
-          <label style={{
+          <label className="agree-check" style={{
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
@@ -286,6 +287,8 @@ export default function AgreementModal({ onAccept }: AgreementModalProps) {
               style={{
                 width: '20px',
                 height: '20px',
+                flexShrink: 0,
+                margin: 0,
                 cursor: 'pointer',
                 accentColor: '#3b7d10',
               }}

@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { MapContainer, TileLayer, GeoJSON, Tooltip, useMap, CircleMarker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
+import { fitStateOnPhone, isPhone } from "../lib/mapView";
 
 const MP_CENTER: [number, number] = [23.47, 77.95];
 
@@ -55,7 +56,7 @@ function MapController({
     if (bounds) {
       map.fitBounds(bounds, { padding: [50, 50], maxZoom: 13 });
     } else if (zoom) {
-      map.setView(MP_CENTER, zoom);
+      if (!fitStateOnPhone(map)) map.setView(MP_CENTER, zoom);
     }
   }, [bounds, zoom, map]);
   
@@ -561,6 +562,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
       <MapContainer 
         center={MP_CENTER} 
         zoom={7} 
+        zoomSnap={isPhone() ? 0.1 : 1}
         style={{ height: "100%", width: "100%" }}
         doubleClickZoom={true}
         scrollWheelZoom={true}

@@ -65,7 +65,7 @@ export default function RainfallForecastChart({ forecast, scenario, darkMode = f
             {scenario}
           </p>
         </div>
-        <div style={{ textAlign: "right" }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
           <div style={{ fontSize: 20, fontWeight: 700, color: darkMode ? "#60a5fa" : "#1d4ed8" }}>
             {Math.round(totalMm)} mm
           </div>
@@ -81,6 +81,8 @@ export default function RainfallForecastChart({ forecast, scenario, darkMode = f
             dataKey="label"
             stroke={textColor}
             tick={{ fill: textColor, fontSize: 11 }}
+            tickFormatter={(v: string) => v.split(" ")[0]}
+            minTickGap={4}
           />
           <YAxis
             stroke={textColor}

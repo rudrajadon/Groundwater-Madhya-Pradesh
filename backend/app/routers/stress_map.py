@@ -106,7 +106,7 @@ def classify_risk_level(critical_pct: float, watch_pct: float) -> tuple[str, str
         return ("Low", "#22c55e")  # Green
 
 
-@router.get("/districts", response_model=List[DistrictStress])
+@router.api_route("/districts", methods=["GET", "HEAD"], response_model=List[DistrictStress])
 async def get_district_stress_levels(
     min_wells: int = Query(5, ge=1, description="Minimum wells required for district inclusion"),
     db: Session = Depends(get_db)

@@ -48,6 +48,7 @@ export default function ForecastChart({
           stroke={darkMode ? "#46563b" : "#c8d4b8"}
         />
         <YAxis 
+          width={compact ? 44 : 60}
           domain={[yMin, yMax]}
           scale="linear"
           type="number"

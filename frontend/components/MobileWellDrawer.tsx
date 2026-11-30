@@ -139,7 +139,9 @@ export default function MobileWellDrawer({
           onTouchEnd={handleTouchEnd}
           style={{
             width: '100%',
-            padding: '12px 0',
+            height: '56px',
+            padding: '12px 0 0',
+            boxSizing: 'border-box',
             display: 'flex',
             justifyContent: 'center',
             cursor: 'grab',
@@ -161,7 +163,7 @@ export default function MobileWellDrawer({
           onClick={onClose}
           style={{
             position: 'absolute',
-            top: '16px',
+            top: '12px',
             right: '16px',
             background: darkMode 
               ? 'linear-gradient(135deg, #46563b 0%, #2e3c25 100%)' 
@@ -215,7 +217,7 @@ export default function MobileWellDrawer({
           style={{
             flex: 1,
             overflowY: 'auto',
-            padding: '0 20px 24px 20px',
+            padding: '0 16px calc(24px + env(safe-area-inset-bottom)) 16px',
             display: 'flex',
             flexDirection: 'column',
             gap: '20px',
@@ -262,7 +264,7 @@ export default function MobileWellDrawer({
               {/* Well Info Card */}
               <div style={{
                 background: "linear-gradient(135deg, #1f4209 0%, #2d6110 55%, #3b7d10 100%)",
-                padding: "20px",
+                padding: "16px",
                 borderRadius: "16px",
                 color: "white",
                 boxShadow: "0 10px 25px rgba(59, 125, 16, 0.3)",
@@ -328,7 +330,7 @@ export default function MobileWellDrawer({
                 background: pointForecast.trend_label === "Critical" ? "#fef2f2"
                   : pointForecast.trend_label === "Watch" ? "#fffbeb"
                   : pointForecast.trend_label === "Stable" ? "#f0fdf4" : "#f7fbef",
-                padding: "20px",
+                padding: "16px",
                 borderRadius: "16px",
                 border: `2px solid ${
                   pointForecast.trend_label === "Critical" ? "#fecaca"
@@ -366,7 +368,7 @@ export default function MobileWellDrawer({
               {history.length > 0 && (
                 <div style={{
                   background: darkMode ? "#2e3c25" : "#fff",
-                  padding: "20px",
+                  padding: "16px",
                   borderRadius: "16px",
                   border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
                 }}>
@@ -382,6 +384,7 @@ export default function MobileWellDrawer({
                         stroke={darkMode ? "#46563b" : "#c8d4b8"}
                       />
                       <YAxis 
+                        width={44}
                         tick={{ fontSize: 10, fill: darkMode ? "#93a285" : "#5f6f53" }}
                         stroke={darkMode ? "#46563b" : "#c8d4b8"}
                         domain={[(dataMin: number) => {
@@ -418,7 +421,7 @@ export default function MobileWellDrawer({
               {pointForecast.forecast && pointForecast.forecast.length > 0 && (
                 <div style={{
                   background: darkMode ? "#2e3c25" : "#fff",
-                  padding: "20px",
+                  padding: "16px",
                   borderRadius: "16px",
                   border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
                 }}>
@@ -433,7 +436,7 @@ export default function MobileWellDrawer({
               {rainfall.length > 0 && (
                 <div style={{
                   background: darkMode ? "#2e3c25" : "#fff",
-                  padding: "20px",
+                  padding: "16px",
                   borderRadius: "16px",
                   border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
                 }}>
@@ -448,7 +451,7 @@ export default function MobileWellDrawer({
               {rainfallForecast && rainfallForecast.forecast.length > 0 && (
                 <div style={{
                   background: darkMode ? "#2e3c25" : "#fff",
-                  padding: "20px",
+                  padding: "16px",
                   borderRadius: "16px",
                   border: darkMode ? "1px solid #46563b" : "1px solid #dde6cf",
                 }}>

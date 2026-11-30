@@ -4,6 +4,7 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { WellSummary, getWells } from "../lib/api";
 import { useRouter } from "next/router";
+import { fitStateOnPhone, isPhone } from "../lib/mapView";
 
 // Madhya Pradesh approximate center
 const MP_CENTER: [number, number] = [23.47, 77.95];
@@ -52,6 +53,15 @@ function MapInstanceCapture({ onMapReady }: { onMapReady: (map: L.Map) => void }
   return null;
 }
 
+// Fit the whole state on screen when the map first loads on a phone.
+function FitStateOnPhone() {
+  const map = useMap();
+  useEffect(() => {
+    fitStateOnPhone(map);
+  }, [map]);
+  return null;
+}
+
 function ZoomResponsiveMarkers({ 
   wells, 
   viewMode, 
@@ -81,32 +91,27 @@ function ZoomResponsiveMarkers({
         const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
         
         if (isMobile) {
-          // On mobile: Position well + popup with comfortable space below navbar, animate gradually
-          map.setView([selectedWell.lat, selectedWell.lon], map.getZoom());
-          
-          // Calculate offset to position well with good spacing from navbar
-          const screenHeight = window.innerHeight;
-          const drawerHeight = screenHeight * 0.6; // 60vh drawer at bottom
-          
-          // Position well with comfortable top margin (navbar ~80px + extra spacing)
-          // Leave about 25% from top to have good clearance from navbar
-          const topMargin = screenHeight * 0.25; // 25% from top - more comfortable spacing
-          const offsetPixels = (screenHeight / 2) - topMargin;
-          
-          // Pan gradually - positive value pans map down, well moves up on screen
-          map.panBy([0, offsetPixels], {
+          // On mobile the drawer covers the bottom 60% of the screen. Put the
+          // well just above the drawer's top edge so the well and its popup
+          // sit in the visible strip under the navbar.
+          map.setView([selectedWell.lat, selectedWell.lon], map.getZoom(), { animate: false });
+          const size = map.getSize();
+          const mapTop = map.getContainer().getBoundingClientRect().top;
+          const drawerTop = window.innerHeight * 0.4;
+          const targetY = drawerTop - 28 - mapTop;
+          map.panBy([0, size.y / 2 - targetY], {
             animate: true,
-            duration: 1.0, // Slower, more gradual animation (1 second)
-            easeLinearity: 0.2 // Smoother easing
+            duration: 0.6,
+            easeLinearity: 0.25
           });
-          
+
           // Open popup after gradual pan completes
           setTimeout(() => {
             const marker = markerRefs.current[selectedWellId];
             if (marker) {
               marker.openPopup();
             }
-          }, 1050);
+          }, 650);
         } else {
           // Desktop behavior
           map.flyTo([selectedWell.lat, selectedWell.lon], Math.max(zoom, 10), {
@@ -378,6 +383,7 @@ export default function GroundwaterMap({
       <MapContainer 
         center={MP_CENTER} 
         zoom={7} 
+        zoomSnap={isPhone() ? 0.1 : 1}
         style={{ height: "100%", width: "100%", outline: "none" }}
         zoomControl={true}
         touchZoom={true}
@@ -386,6 +392,7 @@ export default function GroundwaterMap({
         dragging={true}
       >
         <MapInstanceCapture onMapReady={setMapInstance} />
+        <FitStateOnPhone />
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='&copy; OpenStreetMap contributors'

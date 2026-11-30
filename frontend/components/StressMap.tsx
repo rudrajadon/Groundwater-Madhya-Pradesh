@@ -2,8 +2,17 @@ import { useEffect, useState, useRef } from "react";
 import { MapContainer, TileLayer, GeoJSON, Tooltip, useMap, CircleMarker } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
+import { fitStateOnPhone, fitDistrictOnPhone, isPhone } from "../lib/mapView";
 
 const MP_CENTER: [number, number] = [23.47, 77.95];
+
+const RISK_KEY = [
+  { label: "Critical", color: "#fb923c" },
+  { label: "High", color: "#fbbf24" },
+  { label: "Moderate", color: "#86efac" },
+  { label: "Low", color: "#22c55e" },
+  { label: "No data", color: "#9ca3af" },
+];
 
 interface DistrictProperties {
   district: string;
@@ -50,13 +59,23 @@ function MapController({
   zoom: number | null;
 }) {
   const map = useMap();
+  const placed = useRef(false);
   
   useEffect(() => {
     if (bounds) {
-      map.fitBounds(bounds, { padding: [50, 50], maxZoom: 13 });
+      if (!fitDistrictOnPhone(map, L.latLngBounds(bounds as any))) {
+        map.fitBounds(bounds, { padding: [50, 50], maxZoom: 13 });
+      }
     } else if (zoom) {
-      map.setView(MP_CENTER, zoom);
+      // On phones, closing a district card leaves the map where it is
+      // instead of jumping back out; only the first load fits the state.
+      if (isPhone()) {
+        if (!placed.current) fitStateOnPhone(map, 80);
+      } else {
+        map.setView(MP_CENTER, zoom);
+      }
     }
+    placed.current = true;
   }, [bounds, zoom, map]);
   
   return null;
@@ -343,7 +362,9 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
       if (feature && feature.geometry) {
         const layer = L.geoJSON(feature as any);
         const bounds = layer.getBounds();
-        mapInstance.fitBounds(bounds, { padding: [50, 50], maxZoom: 13 });
+        if (!fitDistrictOnPhone(mapInstance, bounds)) {
+          mapInstance.fitBounds(bounds, { padding: [50, 50], maxZoom: 13 });
+        }
         
         const props = feature.properties as DistrictProperties;
         
@@ -561,6 +582,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
       <MapContainer 
         center={MP_CENTER} 
         zoom={7} 
+        zoomSnap={isPhone() ? 0.1 : 1}
         style={{ height: "100%", width: "100%" }}
         doubleClickZoom={true}
         scrollWheelZoom={true}
@@ -593,7 +615,7 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
 
       {/* Legend - Compact with minimize/maximize */}
       <div 
-        className={`map-legend ${legendMinimized ? 'minimized' : ''}`}
+        className={`map-legend stress-legend-desktop ${legendMinimized ? 'minimized' : ''}`}
         style={{
           position: "absolute",
           bottom: "20px",
@@ -746,6 +768,65 @@ export default function StressMap({ onDistrictSelect, zoomToDistrict }: StressMa
           </div>
         )}
       </div>
+
+      {/* Phone legend: one compact row along the bottom */}
+      {!selectedDistrict && (
+        <div className="stress-legend-m" aria-label="Groundwater risk legend">
+          {RISK_KEY.map((k) => (
+            <span key={k.label} className="stress-legend-m-item">
+              <i style={{ background: k.color }} />
+              {k.label}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Phone district card: compact sheet along the bottom */}
+      {selectedDistrict && (
+        <div className="stress-sheet-m">
+          <div className="stress-sheet-m-head">
+            <div style={{ minWidth: 0 }}>
+              <div className="stress-sheet-m-name">{selectedDistrict.district}</div>
+              <span
+                className="stress-sheet-m-badge"
+                style={{ background: selectedDistrict.total_wells >= 30 ? selectedDistrict.risk_color : '#9ca3af' }}
+              >
+                {selectedDistrict.total_wells >= 30
+                  ? `${selectedDistrict.risk_level} risk`
+                  : selectedDistrict.total_wells > 0 ? 'Insufficient data' : 'No data'}
+              </span>
+            </div>
+            <button
+              className="stress-sheet-m-close"
+              aria-label="Close district"
+              onClick={() => {
+                setSelectedDistrict(null);
+                setDistrictBounds(null);
+                setCurrentZoom(7);
+                setShowWellLevel(false);
+                setDistrictWells([]);
+                setSelectedDistrictGeometry(null);
+              }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+            </button>
+          </div>
+          {selectedDistrict.total_wells >= 30 ? (
+            <div className="stress-sheet-m-stats">
+              <div><b>{selectedDistrict.total_wells}</b><span>Wells</span></div>
+              <div><b style={{ color: '#dc2626' }}>{selectedDistrict.critical_pct.toFixed(0)}%</b><span>Critical</span></div>
+              <div><b style={{ color: '#d97706' }}>{selectedDistrict.watch_pct.toFixed(0)}%</b><span>Watch</span></div>
+              <div><b style={{ color: '#16a34a' }}>{selectedDistrict.stable_pct.toFixed(0)}%</b><span>Stable</span></div>
+            </div>
+          ) : (
+            <p className="stress-sheet-m-note">
+              {selectedDistrict.total_wells > 0
+                ? `${selectedDistrict.total_wells} wells. At least 30 are needed for a reliable risk rating.`
+                : 'No monitoring wells in this district yet.'}
+            </p>
+          )}
+        </div>
+      )}
 
       {/* District Info Panel */}
       {selectedDistrict && (

@@ -69,6 +69,7 @@ export default function RainfallChart({ rainfall, data, darkMode = false, compac
             tick={{ fill: textColor, fontSize: compact ? 9 : 12 }}
           />
           <YAxis 
+            width={compact ? 40 : 60}
             stroke={textColor}
             tick={{ fill: textColor, fontSize: compact ? 9 : 12 }}
             label={compact ? undefined : { 

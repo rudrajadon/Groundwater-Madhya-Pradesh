@@ -492,8 +492,9 @@
   }
 
   .map-legend {
-    bottom: 100px !important; /* Increased from 80px for more space */
-    right: 10px !important;
+    /* Sit just above the map attribution, same 12px inset as the zoom buttons */
+    bottom: calc(28px + env(safe-area-inset-bottom)) !important;
+    right: 12px !important;
     left: auto !important;
     padding: 10px !important;
     padding-bottom: 16px !important; /* More padding inside at bottom */
@@ -623,8 +624,8 @@
 /* Extra small mobile - compact but readable */
 @media (max-width: 480px) {
   .map-legend {
-    bottom: 90px !important; /* Increased from 70px for more space */
-    right: 8px !important;
+    bottom: calc(28px + env(safe-area-inset-bottom)) !important;
+    right: 12px !important;
     padding: 8px !important;
     padding-bottom: 14px !important; /* More padding inside at bottom */
   }
@@ -1179,3 +1180,100 @@
     font-size: 20px !important;
   }
 }
+
+/* Terms modal on phones: tighter insets, logo stacked above the title,
+   checkbox aligned with the first line of its label */
+@media (max-width: 640px) {
+  .agree-overlay { padding: 12px !important; }
+  .agree-card { max-height: calc(100dvh - 24px) !important; }
+  .agree-head {
+    padding: 20px 20px 16px !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  .agree-logo { height: 44px !important; }
+  .agree-title { font-size: 22px !important; margin-bottom: 4px !important; }
+  .agree-head p { font-size: 13px !important; }
+  .agree-body { padding: 20px !important; }
+  .agree-foot { padding: 16px 20px 20px !important; }
+  .agree-check { align-items: flex-start !important; gap: 10px !important; margin-bottom: 16px !important; }
+  .agree-check input { margin-top: 2px !important; }
+  .agree-check span { font-size: 14px !important; line-height: 1.4; }
+}
+
+/* ---------- Stress map on phones ---------- */
+.stress-legend-m,
+.stress-sheet-m { display: none; }
+
+@media (max-width: 768px) {
+  /* The long threshold legend and the big district panel are desktop-only */
+  .stress-legend-desktop,
+  .stress-district-info { display: none !important; }
+
+  .stress-legend-m {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 10px;
+    padding: 9px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #dde6cf;
+    box-shadow: 0 3px 10px rgba(18, 27, 14, 0.12);
+    font-size: 11px;
+    font-weight: 600;
+    color: #2e3c25;
+  }
+  .stress-legend-m-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .stress-legend-m-item i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .stress-sheet-m {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    z-index: 1000;
+    display: block;
+    padding: 14px 16px 16px;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid #dde6cf;
+    box-shadow: 0 6px 20px rgba(18, 27, 14, 0.16);
+    animation: stressSheetIn 0.22s ease-out;
+  }
+  @keyframes stressSheetIn { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .stress-sheet-m-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .stress-sheet-m-name {
+    font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: #121b0e;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .stress-sheet-m-badge {
+    display: inline-block; margin-top: 6px; padding: 3px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; color: #fff;
+  }
+  .stress-sheet-m-close {
+    flex-shrink: 0; width: 32px; height: 32px; min-height: 32px; max-height: 32px; border-radius: 50%; box-sizing: border-box;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid #dde6cf; background: #f7fbef; color: #46563b; cursor: pointer; padding: 0;
+  }
+  .stress-sheet-m-stats {
+    margin-top: 12px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  .stress-sheet-m-stats > div {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 8px 4px; border-radius: 10px; background: #f7fbef;
+  }
+  .stress-sheet-m-stats b { font-size: 16px; font-weight: 800; color: #121b0e; }
+  .stress-sheet-m-stats span { font-size: 10.5px; color: #5f6f53; font-weight: 600; }
+  .stress-sheet-m-note { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: #5f6f53; }
+}
+
+/* iOS Safari: 100vh includes the area behind the browser toolbars, which
+   pushed the bottom of the map (and the legend) off screen. */
+.app-container { height: 100vh; height: 100dvh; }
